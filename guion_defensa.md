@@ -67,7 +67,8 @@
 > - **Pruebas de hipótesis** (*t* de una y dos muestras, Shapiro-Wilk y Chi-cuadrado) con gráfica de región crítica y decisión estadística automática.
 > - **Regresión lineal simple y simulador de predicción** con intervalo al 95% y diagnóstico de residuos.
 >
-> - **URL de la aplicación en Shiny Server:** `[PEGA AQUÍ TU LINK DE SHINYAPPS.IO]`
+> - **URL de la aplicación en Shiny Server:** https://rapar-probabilidades.shinyapps.io/statlab-r-analisis-estadistico/
+> - **Repositorio en GitHub:** https://github.com/Rafa-afkdev/statlab-r
 > - **Enlace del video explicativo de defensa:** `[PEGA AQUÍ TU LINK DE YOUTUBE / GOOGLE DRIVE]`
 >
 > Quedo atento a sus comentarios y evaluación.  

@@ -2,7 +2,9 @@
 
 **Autor:** Rafael Alejandro Castellano Infante  
 **Institución:** IUNAV — Carrera: Informática  
-**Tecnologías:** R 4.6 · Shiny · bslib (Bootstrap 5) · ggplot2 · dplyr · DT · scales
+**Tecnologías:** R 4.6 · Shiny · bslib (Bootstrap 5) · ggplot2 · dplyr · DT · scales  
+**Aplicación en línea (Shiny Server):** https://rapar-probabilidades.shinyapps.io/statlab-r-analisis-estadistico/  
+**Repositorio GitHub:** https://github.com/Rafa-afkdev/statlab-r
 
 ---
 
