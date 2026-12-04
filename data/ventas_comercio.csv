@@ -1,0 +1,201 @@
+"ID_Campana","Region","Categoria","Canal","Inversion_Marketing","Visitas_Web","Ventas_USD","Satisfaccion"
+"CMP-001","Occidente","Tecnología","Marketplace",1361,4196,9327.39,3.93
+"CMP-002","Centro","Hogar","Web Directa",1529.58,3465,10906.83,4.41
+"CMP-003","Occidente","Tecnología","Marketplace",1248.37,3100,8597.01,4.33
+"CMP-004","Centro","Hogar","Marketplace",1080.47,3330,8190.18,4.08
+"CMP-005","Centro","Accesorios","Web Directa",1635.43,4661,10527.15,4.95
+"CMP-006","Centro","Accesorios","Marketplace",759.48,2076,6479.65,4.2
+"CMP-007","Andes","Hogar","Web Directa",1536.68,3587,9899.11,4.22
+"CMP-008","Andes","Accesorios","Marketplace",1301.66,3231,8144.91,4.15
+"CMP-009","Andes","Hogar","Web Directa",300,1608,4837.55,3.64
+"CMP-010","Oriente","Accesorios","Web Directa",1058.6,2239,6870.12,4.03
+"CMP-011","Oriente","Tecnología","Marketplace",1741.2,4497,11462.04,4.95
+"CMP-012","Occidente","Tecnología","Marketplace",461.87,1708,5411.21,3.74
+"CMP-013","Occidente","Tecnología","Web Directa",1802.43,4704,13658.91,4.95
+"CMP-014","Occidente","Oficina","Web Directa",1796.82,4720,11245.28,4.54
+"CMP-015","Oriente","Tecnología","Marketplace",1700.1,5018,12475.17,4.22
+"CMP-016","Centro","Tecnología","Marketplace",1223.57,3234,8901.57,4.14
+"CMP-017","Centro","Accesorios","Web Directa",1037.39,2988,7733.79,3.74
+"CMP-018","Centro","Hogar","Marketplace",659.37,1856,5785.37,4.68
+"CMP-019","Centro","Oficina","Marketplace",1220.37,3511,8541.3,4.43
+"CMP-020","Andes","Tecnología","Web Directa",1164.52,3089,10266.79,4.57
+"CMP-021","Andes","Oficina","Web Directa",1975.98,5273,14087.37,4.91
+"CMP-022","Occidente","Accesorios","Web Directa",1349.58,3623,9428.62,4.52
+"CMP-023","Occidente","Oficina","Web Directa",1047.98,3697,7425.72,4.15
+"CMP-024","Andes","Accesorios","Marketplace",1630.29,4878,9757.63,4.35
+"CMP-025","Oriente","Hogar","Marketplace",1565.69,3977,9342.72,4.15
+"CMP-026","Oriente","Tecnología","Marketplace",1063.59,2796,8228.44,4.27
+"CMP-027","Andes","Accesorios","Web Directa",1429.19,3395,8560.47,4.32
+"CMP-028","Centro","Accesorios","Marketplace",1013.6,2508,6245.63,3.82
+"CMP-029","Occidente","Accesorios","Web Directa",991,2169,7139,4.26
+"CMP-030","Andes","Tecnología","Marketplace",911.7,2815,7434.3,3.82
+"CMP-031","Centro","Tecnología","Web Directa",1098.28,2748,8775.72,4.46
+"CMP-032","Andes","Oficina","Web Directa",871.72,2472,7126.09,4.19
+"CMP-033","Centro","Hogar","Marketplace",1568.15,4751,11104.79,4.9
+"CMP-034","Oriente","Accesorios","Marketplace",1499.43,4228,9218.3,4.42
+"CMP-035","Occidente","Hogar","Marketplace",1205.42,2898,6724.97,4.34
+"CMP-036","Centro","Accesorios","Web Directa",1869.91,4638,11125.71,4.95
+"CMP-037","Occidente","Accesorios","Web Directa",1441.6,3287,9698.83,4.57
+"CMP-038","Centro","Oficina","Marketplace",1514.38,3665,10862.88,4.86
+"CMP-039","Andes","Oficina","Marketplace",1100.23,3536,8309.37,4.22
+"CMP-040","Centro","Hogar","Web Directa",1789.53,4862,10758.72,4.4
+"CMP-041","Centro","Accesorios","Web Directa",1296.03,3089,8999.25,4.31
+"CMP-042","Centro","Oficina","Web Directa",1071.57,3186,8006.56,4
+"CMP-043","Occidente","Tecnología","Marketplace",1587.32,4465,10061.05,4.56
+"CMP-044","Occidente","Hogar","Web Directa",944.16,2335,7429.34,4.32
+"CMP-045","Occidente","Hogar","Marketplace",841.63,2393,7802.44,3.96
+"CMP-046","Oriente","Accesorios","Web Directa",1754.3,4665,12483.03,4.73
+"CMP-047","Oriente","Accesorios","Marketplace",1629.27,4439,8932.51,4.52
+"CMP-048","Andes","Hogar","Marketplace",1646.95,4629,10372.3,4.35
+"CMP-049","Oriente","Oficina","Web Directa",1507.3,4209,11109.53,4.28
+"CMP-050","Centro","Hogar","Web Directa",1327.3,3620,10032.55,4.54
+"CMP-051","Centro","Oficina","Marketplace",889.24,3400,7317.72,3.8
+"CMP-052","Oriente","Accesorios","Web Directa",1046.8,2910,9093.77,4.81
+"CMP-053","Oriente","Hogar","Marketplace",1157,2643,6450.32,4.1
+"CMP-054","Andes","Oficina","Marketplace",1615.22,3997,10622.98,4.24
+"CMP-055","Oriente","Tecnología","Marketplace",1179.51,3129,8507.65,4.21
+"CMP-056","Centro","Tecnología","Web Directa",1507.99,4316,11102.89,4.85
+"CMP-057","Occidente","Tecnología","Marketplace",1478.9,3511,10844.63,4.49
+"CMP-058","Centro","Hogar","Marketplace",1117.91,2668,8746.74,4.34
+"CMP-059","Andes","Oficina","Marketplace",745.18,2117,6196.56,4.31
+"CMP-060","Oriente","Oficina","Web Directa",1186.08,3463,9679.39,4.77
+"CMP-061","Centro","Hogar","Web Directa",1112.83,3331,8125.73,4.18
+"CMP-062","Centro","Tecnología","Web Directa",643.07,1857,7287.88,4.39
+"CMP-063","Oriente","Accesorios","Marketplace",1114.85,2811,6277.81,4.12
+"CMP-064","Andes","Tecnología","Web Directa",1735.48,5288,12888.02,4.86
+"CMP-065","Andes","Tecnología","Web Directa",977.21,2912,9904.65,4.59
+"CMP-066","Centro","Oficina","Web Directa",995.06,2838,9137.52,4.57
+"CMP-067","Centro","Oficina","Web Directa",1913.54,5197,12561.16,4.82
+"CMP-068","Centro","Tecnología","Marketplace",1282.87,3259,9312.99,4.31
+"CMP-069","Occidente","Oficina","Web Directa",625.84,1994,5341.83,4.14
+"CMP-070","Occidente","Hogar","Web Directa",781.85,2447,5287.07,4.09
+"CMP-071","Centro","Accesorios","Web Directa",2061.96,5137,13279.83,4.95
+"CMP-072","Andes","Hogar","Web Directa",1685.8,4383,10513.63,4.46
+"CMP-073","Occidente","Tecnología","Marketplace",1184.39,3444,8968.17,4.49
+"CMP-074","Andes","Accesorios","Web Directa",505.59,1132,5631.4,3.96
+"CMP-075","Occidente","Hogar","Marketplace",531.4,2063,5758.89,4.15
+"CMP-076","Andes","Accesorios","Web Directa",735.88,2125,7404.88,3.97
+"CMP-077","Occidente","Tecnología","Web Directa",711.57,1941,8097.44,4.92
+"CMP-078","Centro","Oficina","Web Directa",1126.35,2878,8401.56,4.39
+"CMP-079","Andes","Tecnología","Web Directa",1703.62,5013,13304.07,4.8
+"CMP-080","Centro","Tecnología","Web Directa",1071.47,2874,8557.69,3.96
+"CMP-081","Occidente","Oficina","Web Directa",947.98,2709,7239.28,4.2
+"CMP-082","Andes","Hogar","Web Directa",795.27,2136,5817.49,4.15
+"CMP-083","Centro","Hogar","Marketplace",781.67,2001,5677.22,4.16
+"CMP-084","Occidente","Oficina","Marketplace",1089.28,3220,8133.54,4.29
+"CMP-085","Centro","Accesorios","Web Directa",767.55,2239,7442.25,4.2
+"CMP-086","Occidente","Hogar","Marketplace",1905.77,5053,12005.25,4.83
+"CMP-087","Occidente","Oficina","Web Directa",1141.21,2942,8849.92,4.66
+"CMP-088","Andes","Tecnología","Marketplace",1620.51,4626,10850.79,4.38
+"CMP-089","Occidente","Accesorios","Web Directa",1000.73,2990,7871.23,4.22
+"CMP-090","Andes","Oficina","Marketplace",1278.05,3620,8989.32,4.08
+"CMP-091","Oriente","Accesorios","Web Directa",870.54,2651,8018.33,4.15
+"CMP-092","Oriente","Tecnología","Web Directa",943.57,3076,8301.85,3.96
+"CMP-093","Centro","Accesorios","Marketplace",1077.56,3260,6501.62,3.94
+"CMP-094","Andes","Oficina","Marketplace",1178.49,3086,6577.6,4.5
+"CMP-095","Oriente","Hogar","Marketplace",1320.26,3712,7498.61,4.53
+"CMP-096","Occidente","Hogar","Web Directa",1312.18,3580,8786.29,4.22
+"CMP-097","Occidente","Hogar","Web Directa",1544.55,4692,10262.02,4.6
+"CMP-098","Andes","Hogar","Web Directa",946.83,2275,7529.8,4.32
+"CMP-099","Centro","Accesorios","Marketplace",1616.36,4383,9264.77,4.95
+"CMP-100","Centro","Tecnología","Web Directa",1440.5,3621,10712.36,4.17
+"CMP-101","Occidente","Hogar","Marketplace",666.48,1459,4236.63,3.83
+"CMP-102","Occidente","Tecnología","Web Directa",750.17,2067,6804.2,4.26
+"CMP-103","Centro","Hogar","Web Directa",1839.26,4512,11485.7,4.4
+"CMP-104","Oriente","Oficina","Web Directa",1317.61,3599,8685.29,4.36
+"CMP-105","Occidente","Oficina","Marketplace",1130.13,3258,7351.79,3.92
+"CMP-106","Occidente","Tecnología","Marketplace",1344.87,3680,11373.08,4.58
+"CMP-107","Andes","Hogar","Marketplace",747.43,2212,5740.25,4.39
+"CMP-108","Oriente","Hogar","Web Directa",1149.91,3400,8159.12,4.31
+"CMP-109","Occidente","Accesorios","Marketplace",1514.61,3901,9232.39,4.45
+"CMP-110","Oriente","Oficina","Marketplace",1050.09,2077,7563.88,4.23
+"CMP-111","Occidente","Accesorios","Web Directa",995.31,3169,8132.27,4.01
+"CMP-112","Occidente","Hogar","Marketplace",953.4,2671,6441.25,3.41
+"CMP-113","Centro","Hogar","Marketplace",1788.77,4949,9736.13,4.58
+"CMP-114","Oriente","Oficina","Web Directa",1432.66,4031,10104.39,4.21
+"CMP-115","Occidente","Accesorios","Web Directa",680.19,2007,7039.62,3.35
+"CMP-116","Occidente","Tecnología","Marketplace",989.84,3008,8047.95,4.24
+"CMP-117","Occidente","Accesorios","Web Directa",483.28,1168,5378.03,3.69
+"CMP-118","Andes","Hogar","Web Directa",1257.49,3593,9150,4.42
+"CMP-119","Andes","Hogar","Marketplace",1344.48,4053,9107.76,4.3
+"CMP-120","Occidente","Hogar","Web Directa",1144.1,3656,10028.63,4.54
+"CMP-121","Centro","Hogar","Web Directa",821.84,2241,7239.03,4.54
+"CMP-122","Occidente","Accesorios","Marketplace",576.21,1709,3666.38,3.55
+"CMP-123","Centro","Tecnología","Web Directa",1039.97,3258,9461.99,4.67
+"CMP-124","Oriente","Hogar","Marketplace",359.07,1108,3354.02,3.79
+"CMP-125","Centro","Tecnología","Marketplace",1625.72,4496,11123.48,4.41
+"CMP-126","Centro","Accesorios","Marketplace",982.97,2703,6258.17,3.91
+"CMP-127","Occidente","Accesorios","Web Directa",300,921,5192.12,3.85
+"CMP-128","Andes","Oficina","Marketplace",1640.35,4375,10295.98,4.33
+"CMP-129","Centro","Oficina","Marketplace",1378.36,3679,9375.8,4.02
+"CMP-130","Oriente","Accesorios","Web Directa",300,1007,4011.37,3.71
+"CMP-131","Occidente","Hogar","Web Directa",1144,2978,10174.61,4.67
+"CMP-132","Occidente","Accesorios","Web Directa",854.51,2695,7072.13,4.1
+"CMP-133","Andes","Oficina","Web Directa",1753.82,5199,12358.25,4.49
+"CMP-134","Oriente","Oficina","Marketplace",1971.36,5025,11612.27,4.81
+"CMP-135","Occidente","Tecnología","Web Directa",1305,3173,9841.56,4.19
+"CMP-136","Centro","Hogar","Web Directa",1626.41,4035,10746.27,4.35
+"CMP-137","Occidente","Oficina","Web Directa",1807.67,4822,12982.96,4.88
+"CMP-138","Occidente","Tecnología","Web Directa",1078.99,3015,10394.17,4.37
+"CMP-139","Centro","Tecnología","Marketplace",1434.85,3517,9778.79,4.51
+"CMP-140","Centro","Tecnología","Web Directa",1155.15,3265,9684.37,4.1
+"CMP-141","Andes","Hogar","Web Directa",1020.77,2838,8705.6,4.17
+"CMP-142","Oriente","Hogar","Web Directa",1390.22,3857,10827.12,4.9
+"CMP-143","Centro","Tecnología","Marketplace",1147.65,3138,8361.41,4.29
+"CMP-144","Occidente","Accesorios","Web Directa",1586.09,3758,10320.18,4.8
+"CMP-145","Occidente","Tecnología","Web Directa",1104.97,3513,10428.88,4.21
+"CMP-146","Centro","Accesorios","Web Directa",863.68,2931,7576.46,3.95
+"CMP-147","Oriente","Accesorios","Web Directa",1440.98,3892,9290.74,4.41
+"CMP-148","Occidente","Accesorios","Marketplace",1582.12,4714,10435.14,4.82
+"CMP-149","Oriente","Oficina","Web Directa",670.77,2324,4662.29,3.69
+"CMP-150","Centro","Tecnología","Web Directa",725.7,1842,8079.76,4.13
+"CMP-151","Occidente","Accesorios","Marketplace",1288.13,3780,8694.98,4.63
+"CMP-152","Centro","Tecnología","Marketplace",1298.77,3180,9612.02,4.62
+"CMP-153","Oriente","Tecnología","Marketplace",1027.42,2778,8469.4,4.28
+"CMP-154","Centro","Tecnología","Web Directa",1814.4,4930,12652.58,4.73
+"CMP-155","Centro","Accesorios","Marketplace",623.95,2346,5128.81,4.25
+"CMP-156","Occidente","Oficina","Web Directa",688.26,1826,5873.51,4.67
+"CMP-157","Centro","Accesorios","Marketplace",1103.87,3145,6384.23,4.17
+"CMP-158","Andes","Tecnología","Marketplace",1313.91,3956,10069.21,4.67
+"CMP-159","Occidente","Accesorios","Marketplace",816.46,2392,5186.5,4.06
+"CMP-160","Andes","Oficina","Marketplace",1640.2,3781,11022,4.76
+"CMP-161","Andes","Oficina","Web Directa",1125.95,3420,9738.99,4.66
+"CMP-162","Oriente","Accesorios","Marketplace",817.19,2580,5839.65,4.12
+"CMP-163","Occidente","Oficina","Web Directa",866.48,2799,7734.93,4.4
+"CMP-164","Occidente","Accesorios","Web Directa",904.53,2574,8392.3,4.51
+"CMP-165","Occidente","Hogar","Marketplace",1395.44,4160,8992.04,4.83
+"CMP-166","Centro","Hogar","Marketplace",851.74,2519,6586.89,4.52
+"CMP-167","Occidente","Oficina","Web Directa",1254.49,3446,9893.96,3.96
+"CMP-168","Centro","Tecnología","Web Directa",761.2,2220,8703.46,4.18
+"CMP-169","Centro","Oficina","Marketplace",1249.28,4158,8475.07,4.95
+"CMP-170","Centro","Tecnología","Web Directa",1309.46,3828,10575.36,4.82
+"CMP-171","Centro","Hogar","Marketplace",1732.21,3803,9714.39,3.88
+"CMP-172","Centro","Tecnología","Marketplace",1208.86,3176,7890.57,4.39
+"CMP-173","Oriente","Tecnología","Marketplace",1551.6,4388,9122.33,4.34
+"CMP-174","Andes","Accesorios","Web Directa",585.98,1626,5136.98,4.47
+"CMP-175","Centro","Tecnología","Marketplace",1374.18,3453,9683.98,4.28
+"CMP-176","Centro","Tecnología","Marketplace",1239.4,3146,8499.46,4.22
+"CMP-177","Oriente","Oficina","Marketplace",1758.64,4754,10890.1,4.95
+"CMP-178","Centro","Oficina","Web Directa",693.1,1914,6694.08,3.96
+"CMP-179","Centro","Oficina","Marketplace",1540.56,4114,10563,4.38
+"CMP-180","Andes","Hogar","Web Directa",1093.68,3002,6909.73,3.84
+"CMP-181","Centro","Tecnología","Web Directa",1260.75,3397,11693.9,4.37
+"CMP-182","Oriente","Accesorios","Marketplace",1238.48,3223,8005.34,3.88
+"CMP-183","Occidente","Tecnología","Web Directa",1340.08,3384,11131.4,4.76
+"CMP-184","Centro","Accesorios","Marketplace",1016.38,3349,5831.04,3.93
+"CMP-185","Centro","Hogar","Marketplace",1360.96,3970,9827.96,4.81
+"CMP-186","Oriente","Accesorios","Web Directa",1397.98,3818,9805.39,4.35
+"CMP-187","Occidente","Tecnología","Marketplace",1160.81,3250,8371.88,4.35
+"CMP-188","Occidente","Accesorios","Marketplace",1097.66,3128,6900.02,3.96
+"CMP-189","Occidente","Hogar","Marketplace",2021.72,5863,11976.01,4.84
+"CMP-190","Oriente","Accesorios","Marketplace",812.11,2253,5283.02,4.53
+"CMP-191","Andes","Tecnología","Marketplace",1148.57,2808,8029.08,4.39
+"CMP-192","Centro","Tecnología","Web Directa",1472.87,3979,9888.82,4.74
+"CMP-193","Centro","Tecnología","Web Directa",1312.75,3751,10298.45,4.52
+"CMP-194","Centro","Accesorios","Marketplace",1743.19,4646,9765.01,4.48
+"CMP-195","Oriente","Tecnología","Web Directa",1417.47,3689,9986.44,4.24
+"CMP-196","Centro","Accesorios","Marketplace",1526.35,4359,8982.08,4.09
+"CMP-197","Oriente","Tecnología","Web Directa",1612.06,4776,12633.96,4.25
+"CMP-198","Occidente","Accesorios","Marketplace",677.98,2064,4805.01,3.69
+"CMP-199","Andes","Oficina","Marketplace",1222.46,3950,9686.58,4.67
+"CMP-200","Andes","Tecnología","Marketplace",1492.74,3552,11701.96,4.84
