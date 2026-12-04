@@ -1,6 +1,7 @@
 # ==============================================================================
-# app.R — StatLab R: Laboratorio Interactivo de Análisis Estadístico e Inferencia
-# Autor: Rafael Alejandro Castellano Infante — IUNAV (Carrera: Informática)
+# app.R — StatLab R: Análisis Estadístico de Datos Reales (.xlsx / .csv)
+# Estudiante: Rafael Alejandro Castellano Infante — IUNAV (Informática)
+# Datos públicos incluidos: Banco Mundial (World Bank Open Data, api.worldbank.org)
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -10,53 +11,22 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(DT)
   library(scales)
+  library(readxl)
+  library(writexl)
 })
 
 source("R/helpers.R", local = TRUE)
 
-# Cargar datasets integrados
-DATA_ACADEMICO <- read.csv("data/rendimiento_academico.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
-DATA_VENTAS <- read.csv("data/ventas_comercio.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+# Conjuntos de datos reales descargados de World Bank Open Data (api.worldbank.org)
+DATA_MUNDO <- read.csv("data/banco_mundial_paises.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+DATA_LATAM <- read.csv("data/latinoamerica_banco_mundial.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
-# Columnas iniciales del dataset por defecto (para render instantáneo sin retrasos)
-INIT_NUMS <- names(DATA_ACADEMICO)[vapply(DATA_ACADEMICO, is.numeric, logical(1))]
-INIT_CATS <- c("Carrera", "Modalidad", "Aprobado")
-INIT_BINS <- c("Modalidad", "Aprobado")
+# Columnas iniciales del dataset por defecto (renderizado inmediato)
+INIT_NUMS <- names(DATA_MUNDO)[vapply(DATA_MUNDO, is.numeric, logical(1))]
+INIT_CATS <- c("Region", "Nivel_Ingreso", "Grupo_Economico")
+INIT_BINS <- c("Grupo_Economico")
 
-# Metadatos descriptivos por dataset
-META_DATASETS <- list(
-  academico = list(
-    titulo = "Rendimiento Académico Universitario",
-    descripcion = "Conjunto de datos de 180 estudiantes universitarios con indicadores de hábitos de estudio, porcentaje de asistencia, modalidad académica, promedio de calificaciones (escala 0–20) y calificación de proyecto final.",
-    preguntas = c(
-      "¿Cuál es la relación entre las horas de estudio semanales y el promedio de notas?",
-      "¿Existen diferencias significativas en el promedio entre la modalidad Presencial y Semipresencial?",
-      "¿El promedio de notas sigue una distribución aproximadamente normal?",
-      "¿Qué nota se predice para un estudiante según sus horas de estudio?"
-    )
-  ),
-  ventas = list(
-    titulo = "Ventas y Comercio Electrónico",
-    descripcion = "Registro de 200 campañas comerciales con datos de región, categoría de producto, canal de venta, inversión en marketing (USD), visitas web, ventas totales (USD) y nivel de satisfacción del cliente (1–5).",
-    preguntas = c(
-      "¿Cuánto aumentan las ventas en dólares por cada dólar adicional invertido en marketing?",
-      "¿Hay diferencia significativa en las ventas entre Web Directa y Marketplace?",
-      "¿Existe asociación estadística entre la región y la categoría de producto?",
-      "¿Cuál es la venta esperada para una campaña con presupuesto específico?"
-    )
-  ),
-  csv = list(
-    titulo = "Archivo CSV Personalizado",
-    descripcion = "Datos cargados dinámicamente por el usuario. StatLab R detecta automáticamente las variables numéricas y categóricas para habilitar tablas, gráficos, pruebas de hipótesis y modelos predictivos.",
-    preguntas = c(
-      "Explora distribuciones y valores atípicos de tus propias variables.",
-      "Valida hipótesis estadísticas sobre medias, normalidad o independencia.",
-      "Ajusta un modelo de regresión lineal y genera predicciones inmediatas."
-    )
-  )
-)
-
-# Tema Bootstrap 5 institucional (Vinotinto #7A0000 + Azul #2F547E)
+# Tema Bootstrap 5 con colores institucionales del escudo IUNAV (#7A0000 y #2F547E)
 tema_app <- bs_theme(
   version = 5,
   preset = "flatly",
@@ -76,7 +46,7 @@ ui <- page_navbar(
     tags$img(src = "logo_iunav.png", class = "navbar-logo", alt = "Escudo IUNAV"),
     tags$span(
       tags$strong("StatLab R"),
-      tags$span(" | Análisis Estadístico e Inferencia", style = "font-weight: 400; opacity: 0.88; font-size: 0.92rem;")
+      tags$span(" | Análisis de Datos Reales", style = "font-weight: 400; opacity: 0.88; font-size: 0.92rem;")
     )
   ),
   id = "nav_principal",
@@ -88,92 +58,88 @@ ui <- page_navbar(
   ),
 
   sidebar = sidebar(
-    width = 285,
+    width = 300,
     open = "desktop",
     div(
       class = "sidebar-brand-box",
-      h6("Fuente de Datos Activa"),
-      p("Selecciona un conjunto de datos precargado o sube tu propio archivo CSV para analizarlo en tiempo real.")
+      h6("1. Importar documento propio"),
+      p("Sube cualquier archivo Excel (.xlsx) o CSV con datos reales para analizarlo en todas las pestañas.")
+    ),
+    fileInput(
+      inputId = "archivo_usuario",
+      label = NULL,
+      accept = c(".xlsx", ".xls", ".csv", "text/csv"),
+      buttonLabel = "Subir archivo...",
+      placeholder = "Excel (.xlsx) o CSV"
+    ),
+    uiOutput("ui_opciones_archivo"),
+    uiOutput("ui_btn_limpiar_archivo"),
+    hr(),
+    tags$div(
+      style = "font-size:0.84rem; font-weight:700; color:#1B3554; margin-bottom:6px;",
+      "2. Datos públicos reales (Banco Mundial)"
     ),
     selectInput(
-      inputId = "fuente_datos",
-      label = "Conjunto de datos:",
+      inputId = "fuente_publica",
+      label = NULL,
       choices = c(
-        "Rendimiento Académico (180 obs.)" = "academico",
-        "Ventas y E-Commerce (200 obs.)" = "ventas",
-        "Subir archivo CSV propio" = "csv"
+        "Indicadores por País (183 países)" = "mundo",
+        "América Latina 2005–2023 (226 reg.)" = "latam"
       ),
-      selected = "academico"
+      selected = "mundo"
     ),
-    conditionalPanel(
-      condition = "input.fuente_datos == 'csv'",
-      fileInput(
-        "archivo_csv",
-        "Seleccionar archivo .csv:",
-        accept = c("text/csv", ".csv"),
-        buttonLabel = "Buscar...",
-        placeholder = "Ningún archivo seleccionado"
-      ),
-      radioButtons(
-        "sep_csv",
-        "Separador:",
-        choices = c("Coma (,)" = ",", "Punto y coma (;)" = ";", "Tabulador" = "\t"),
-        selected = ",",
-        inline = TRUE
-      )
-    ),
-    uiOutput("badge_dimensiones"),
+    uiOutput("badge_fuente_activa"),
     hr(),
-    downloadButton(
-      "descargar_csv",
-      "Descargar datos (CSV)",
-      class = "btn-outline-primary btn-sm w-100"
+    div(
+      class = "d-grid gap-2",
+      downloadButton(
+        "descargar_excel_ejemplo",
+        "Descargar Excel real (.xlsx)",
+        class = "btn-outline-primary btn-sm"
+      ),
+      downloadButton(
+        "descargar_csv_activo",
+        "Exportar datos activos (.csv)",
+        class = "btn-outline-secondary btn-sm"
+      )
     ),
     div(
       class = "sidebar-meta",
-      tags$strong("Proyecto Final — R Shiny"), tags$br(),
-      "Estudiante: Rafael Alejandro Castellano Infante", tags$br(),
-      "Institución: IUNAV — Informática", tags$br(),
-      "Tecnologías: R · Shiny · bslib · ggplot2 · DT"
+      tags$strong("Proyecto de Estadística en R"), tags$br(),
+      "Rafael Alejandro Castellano Infante", tags$br(),
+      "IUNAV — Carrera: Informática", tags$br(),
+      "Fuente pública: World Bank Open Data"
     )
   ),
 
   # ----------------------------------------------------------------------------
-  # PESTAÑA 1: INICIO Y RESUMEN EJECUTIVO
+  # PESTAÑA 1: RESUMEN
   # ----------------------------------------------------------------------------
   nav_panel(
-    title = "Inicio",
+    title = "Resumen",
     value = "tab_inicio",
     div(
       class = "hero-banner",
       div(
         class = "hero-text",
-        h2("StatLab R — Laboratorio Interactivo de Estadística Aplicada"),
-        p("Aplicación web desarrollada en R Shiny para realizar análisis exploratorio de datos, visualización dinámica, contrastes de hipótesis con región crítica y modelado de regresión lineal con predicción en tiempo real."),
-        div(
-          class = "hero-badges",
-          span(class = "hero-badge", "Reactividad en Tiempo Real"),
-          span(class = "hero-badge", "Análisis Exploratorio (EDA)"),
-          span(class = "hero-badge", "Pruebas de Hipótesis"),
-          span(class = "hero-badge", "Regresión y Predicción"),
-          span(class = "hero-badge", "Soporte CSV Propio")
-        )
+        h2("StatLab R — Herramienta de Análisis Estadístico"),
+        p("Aplicación en R Shiny para cargar documentos reales en formato Excel (.xlsx) o CSV, revisar estadísticos descriptivos, construir gráficos, aplicar pruebas de hipótesis y ajustar modelos de regresión lineal.")
       ),
       div(
         class = "hero-logo-box",
-        tags$img(src = "logo_iunav.png", alt = "Logo Institucional IUNAV")
+        tags$img(src = "logo_iunav.png", alt = "Escudo IUNAV")
       )
     ),
     layout_column_wrap(
       width = 1 / 4,
       value_box(
-        title = "Observaciones",
+        title = "Registros (Filas)",
         value = textOutput("kpi_filas"),
         showcase = icon("database"),
         theme = value_box_theme(bg = "#7A0000", fg = "#FFFFFF")
       ),
       value_box(
-        title = "Variables Totales",
+        title = "Variables (Columnas)",
         value = textOutput("kpi_cols"),
         showcase = icon("table-columns"),
         theme = value_box_theme(bg = "#2F547E", fg = "#FFFFFF")
@@ -185,7 +151,7 @@ ui <- page_navbar(
         theme = value_box_theme(bg = "#1B3554", fg = "#FFFFFF")
       ),
       value_box(
-        title = "Completitud de Datos",
+        title = "Datos Completos",
         value = textOutput("kpi_completitud"),
         showcase = icon("circle-check"),
         theme = value_box_theme(bg = "#5C0A0E", fg = "#FFFFFF")
@@ -195,23 +161,23 @@ ui <- page_navbar(
     layout_columns(
       col_widths = c(7, 5),
       card(
-        card_header("Contexto del Conjunto de Datos Activo"),
+        card_header("Origen de los Datos Activos"),
         card_body(
           uiOutput("info_dataset_activa"),
           hr(),
-          tags$h6("Vista rápida (primeros 6 registros):", style = "font-weight:700; color:#1B365D;"),
+          tags$h6("Primeros registros del archivo:", style = "font-weight:700; color:#1B3554;"),
           div(style = "overflow-x: auto;", tableOutput("preview_inicio"))
         )
       ),
       card(
-        card_header("Arquitectura y Módulos de la Aplicación"),
+        card_header("¿Cómo utilizar la aplicación?"),
         card_body(
           tags$ul(
             class = "module-list",
-            tags$li(tags$strong("1. Explorador de Datos: "), "Tabla interactiva con búsqueda, ordenamiento, filtros y tabla de estadísticos descriptivos completos."),
-            tags$li(tags$strong("2. Visualización Interactiva: "), "Histogramas con densidad, boxplots comparativos, dispersión con recta de tendencia y barras de frecuencia exportables en PNG."),
-            tags$li(tags$strong("3. Pruebas de Hipótesis: "), "Contrastes t de una y dos muestras, Shapiro-Wilk y Chi-cuadrado con gráfica de región crítica y decisión automática."),
-            tags$li(tags$strong("4. Regresión y Predicción: "), "Ajuste por mínimos cuadrados (OLS), métricas R² y RMSE, diagnóstico de residuos y simulador de predicción con IC 95%.")
+            tags$li(tags$strong("Paso 1 — Cargar datos: "), "Sube tu propio archivo Excel (.xlsx) o CSV desde el panel izquierdo, o utiliza los registros oficiales del Banco Mundial."),
+            tags$li(tags$strong("Paso 2 — Explorar: "), "En 'Datos y Estadísticos' puedes buscar, filtrar filas y consultar media, mediana, desviación estándar y cuartiles."),
+            tags$li(tags$strong("Paso 3 — Graficar: "), "En 'Gráficos' construye histogramas, boxplots, dispersión o barras y descárgalos en PNG."),
+            tags$li(tags$strong("Paso 4 — Inferir y modelar: "), "Usa 'Pruebas de Hipótesis' (t, Shapiro-Wilk, Chi-cuadrado) y 'Regresión Lineal' para evaluar relaciones y predecir valores.")
           )
         )
       )
@@ -219,13 +185,13 @@ ui <- page_navbar(
   ),
 
   # ----------------------------------------------------------------------------
-  # PESTAÑA 2: EXPLORADOR DE DATOS Y ESTADÍSTICOS DESCRIPTIVOS
+  # PESTAÑA 2: DATOS Y ESTADÍSTICOS
   # ----------------------------------------------------------------------------
   nav_panel(
-    title = "Explorador",
+    title = "Datos y Estadísticos",
     value = "tab_explorador",
     card(
-      card_header("Tabla Interactiva de Registros"),
+      card_header("Tabla Interactiva de Datos"),
       card_body(
         DTOutput("tabla_datos")
       )
@@ -234,13 +200,13 @@ ui <- page_navbar(
     layout_columns(
       col_widths = c(8, 4),
       card(
-        card_header("Estadísticos Descriptivos (Variables Numéricas)"),
+        card_header("Resumen Estadístico (Variables Numéricas)"),
         card_body(
           div(style = "overflow-x: auto;", tableOutput("tabla_resumen_num"))
         )
       ),
       card(
-        card_header("Resumen de Variables Categóricas"),
+        card_header("Frecuencias (Variables Categóricas)"),
         card_body(
           div(style = "overflow-x: auto;", tableOutput("tabla_resumen_cat"))
         )
@@ -249,77 +215,76 @@ ui <- page_navbar(
   ),
 
   # ----------------------------------------------------------------------------
-  # PESTAÑA 3: VISUALIZACIÓN INTERACTIVA
+  # PESTAÑA 3: GRÁFICOS
   # ----------------------------------------------------------------------------
   nav_panel(
-    title = "Visualización",
+    title = "Gráficos",
     value = "tab_visualizacion",
     card(
-      card_header("Configuración del Gráfico"),
+      card_header("Opciones del Gráfico"),
       card_body(
         layout_columns(
           col_widths = c(3, 3, 3, 3),
           selectInput(
             "tipo_grafico",
-            "Tipo de visualización:",
+            "Tipo de gráfico:",
             choices = c(
-              "Histograma + Densidad" = "hist",
+              "Histograma y Densidad" = "hist",
               "Diagrama de Caja (Boxplot)" = "box",
-              "Dispersión + Tendencia" = "scatter",
+              "Dispersión y Tendencia" = "scatter",
               "Gráfico de Barras" = "bar"
             ),
             selected = "hist"
           ),
-          # Controles condicionales por tipo de gráfico (cero retraso / cero flicker)
           tagList(
             conditionalPanel(
               condition = "input.tipo_grafico == 'hist' || input.tipo_grafico == 'box'",
-              selectInput("vis_num_x", "Variable numérica:", choices = INIT_NUMS, selected = "Promedio_Notas")
+              selectInput("vis_num_x", "Variable numérica:", choices = INIT_NUMS, selected = "Esperanza_Vida")
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'scatter'",
-              selectInput("vis_scatter_x", "Eje X (numérica):", choices = INIT_NUMS, selected = "Horas_Estudio")
+              selectInput("vis_scatter_x", "Eje X (numérica):", choices = INIT_NUMS, selected = "Acceso_Internet_Pct")
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'bar'",
-              selectInput("vis_cat_x", "Variable categórica:", choices = INIT_CATS, selected = "Carrera")
+              selectInput("vis_cat_x", "Variable categórica:", choices = INIT_CATS, selected = "Region")
             )
           ),
           tagList(
             conditionalPanel(
               condition = "input.tipo_grafico == 'hist'",
-              selectInput("vis_hist_grp", "Colorear / comparar por:", choices = c("Sin agrupación" = "ninguno", INIT_CATS), selected = "ninguno")
+              selectInput("vis_hist_grp", "Comparar por grupo:", choices = c("Sin agrupación" = "ninguno", INIT_CATS), selected = "ninguno")
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'box'",
-              selectInput("vis_box_grp", "Agrupar por:", choices = INIT_CATS, selected = "Modalidad")
+              selectInput("vis_box_grp", "Agrupar por:", choices = INIT_CATS, selected = "Grupo_Economico")
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'scatter'",
-              selectInput("vis_num_y", "Eje Y (numérica):", choices = INIT_NUMS, selected = "Promedio_Notas")
+              selectInput("vis_num_y", "Eje Y (numérica):", choices = INIT_NUMS, selected = "Esperanza_Vida")
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'bar'",
-              selectInput("vis_bar_grp", "Subdividir color por:", choices = c("Sin subdivisión" = "ninguno", INIT_CATS), selected = "ninguno")
+              selectInput("vis_bar_grp", "Subdividir por:", choices = c("Sin subdivisión" = "ninguno", INIT_CATS), selected = "ninguno")
             )
           ),
           tagList(
             conditionalPanel(
               condition = "input.tipo_grafico == 'hist'",
-              sliderInput("vis_bins", "Número de intervalos (bins):", min = 8, max = 35, value = 16, step = 1)
+              sliderInput("vis_bins", "Intervalos (bins):", min = 8, max = 35, value = 16, step = 1)
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'box'",
-              checkboxInput("vis_puntos", "Superponer puntos individuales", value = TRUE)
+              checkboxInput("vis_puntos", "Mostrar puntos individuales", value = TRUE)
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'scatter'",
-              selectInput("vis_color_scatter", "Color por grupo:", choices = c("Ninguno" = "ninguno", INIT_CATS), selected = "Modalidad"),
-              checkboxInput("vis_tendencia", "Mostrar línea de tendencia (OLS)", value = TRUE)
+              selectInput("vis_color_scatter", "Color por grupo:", choices = c("Ninguno" = "ninguno", INIT_CATS), selected = "Grupo_Economico"),
+              checkboxInput("vis_tendencia", "Mostrar recta de tendencia", value = TRUE)
             ),
             conditionalPanel(
               condition = "input.tipo_grafico == 'bar'",
-              checkboxInput("vis_etiquetas", "Mostrar etiquetas de conteo", value = TRUE)
+              checkboxInput("vis_etiquetas", "Mostrar conteo en barras", value = TRUE)
             )
           )
         )
@@ -329,12 +294,12 @@ ui <- page_navbar(
     card(
       card_header(
         class = "d-flex justify-content-between align-items-center",
-        span("Gráfico Dinámico"),
-        downloadButton("descargar_grafico", "Exportar PNG", class = "btn-sm btn-primary")
+        span("Resultado Gráfico"),
+        downloadButton("descargar_grafico", "Descargar PNG", class = "btn-sm btn-primary")
       ),
       card_body(
         plotOutput("grafico_principal", height = "450px"),
-        uiOutput("interpretacion_grafico")
+        uiOutput("nota_grafico")
       )
     )
   ),
@@ -346,13 +311,13 @@ ui <- page_navbar(
     title = "Pruebas de Hipótesis",
     value = "tab_hipotesis",
     card(
-      card_header("Parámetros del Contraste de Hipótesis"),
+      card_header("Configuración de la Prueba"),
       card_body(
         layout_columns(
           col_widths = c(3, 3, 3, 3),
           selectInput(
             "tipo_prueba",
-            "Prueba estadística:",
+            "Tipo de prueba:",
             choices = c(
               "Prueba t de dos muestras (Welch)" = "t_dos",
               "Prueba t de una muestra" = "t_una",
@@ -364,29 +329,29 @@ ui <- page_navbar(
           tagList(
             conditionalPanel(
               condition = "input.tipo_prueba != 'chisq'",
-              selectInput("hip_num", "Variable numérica:", choices = INIT_NUMS, selected = "Promedio_Notas")
+              selectInput("hip_num", "Variable numérica:", choices = INIT_NUMS, selected = "Esperanza_Vida")
             ),
             conditionalPanel(
               condition = "input.tipo_prueba == 'chisq'",
-              selectInput("hip_cat1", "Primera variable categórica:", choices = INIT_CATS, selected = "Carrera")
+              selectInput("hip_cat1", "Primera variable categórica:", choices = INIT_CATS, selected = "Region")
             )
           ),
           tagList(
             conditionalPanel(
               condition = "input.tipo_prueba == 't_dos'",
-              selectInput("hip_grupo", "Variable de agrupación (2 grupos):", choices = INIT_BINS, selected = "Modalidad")
+              selectInput("hip_grupo", "Variable de agrupación (2 grupos):", choices = INIT_BINS, selected = "Grupo_Economico")
             ),
             conditionalPanel(
               condition = "input.tipo_prueba == 't_una'",
-              numericInput("hip_mu0", "Valor hipotético de la media (μ₀):", value = 15.0, step = 0.5)
+              numericInput("hip_mu0", "Media hipotética (μ₀):", value = 72.0, step = 1.0)
             ),
             conditionalPanel(
               condition = "input.tipo_prueba == 'chisq'",
-              selectInput("hip_cat2", "Segunda variable categórica:", choices = INIT_CATS, selected = "Modalidad")
+              selectInput("hip_cat2", "Segunda variable categórica:", choices = INIT_CATS, selected = "Grupo_Economico")
             ),
             conditionalPanel(
               condition = "input.tipo_prueba == 'shapiro'",
-              div(style = "padding-top: 28px; color:#475569; font-size:0.86rem;", "Contrasta H₀: la muestra proviene de una distribución normal.")
+              div(style = "padding-top: 28px; color:#475569; font-size:0.86rem;", "Evalúa H₀: la variable sigue una distribución normal.")
             )
           ),
           selectInput(
@@ -400,7 +365,7 @@ ui <- page_navbar(
           condition = "input.tipo_prueba == 't_una' || input.tipo_prueba == 't_dos'",
           radioButtons(
             "hip_alternativa",
-            "Tipo de hipótesis alternativa (H₁):",
+            "Hipótesis alternativa (H₁):",
             choices = c(
               "Bilateral (≠)" = "two.sided",
               "Cola izquierda (<)" = "less",
@@ -417,13 +382,13 @@ ui <- page_navbar(
     layout_columns(
       col_widths = c(7, 5),
       card(
-        card_header("Visualización de la Prueba y Región Crítica"),
+        card_header("Gráfica de Distribución y Región Crítica"),
         card_body(
           plotOutput("grafico_hipotesis", height = "400px")
         )
       ),
       card(
-        card_header("Resumen Numérico del Contraste"),
+        card_header("Resultados Numéricos"),
         card_body(
           tableOutput("tabla_hipotesis"),
           uiOutput("nota_hipotesis")
@@ -433,19 +398,19 @@ ui <- page_navbar(
   ),
 
   # ----------------------------------------------------------------------------
-  # PESTAÑA 5: REGRESIÓN LINEAL Y PREDICCIÓN
+  # PESTAÑA 5: REGRESIÓN LINEAL
   # ----------------------------------------------------------------------------
   nav_panel(
-    title = "Regresión y Predicción",
+    title = "Regresión Lineal",
     value = "tab_regresion",
     card(
-      card_header("Especificación del Modelo Lineal (Mínimos Cuadrados)"),
+      card_header("Variables del Modelo Lineal y Predicción"),
       card_body(
         layout_columns(
           col_widths = c(4, 4, 4),
-          selectInput("reg_y", "Variable dependiente (Y):", choices = INIT_NUMS, selected = "Promedio_Notas"),
-          selectInput("reg_x", "Variable predictora (X):", choices = INIT_NUMS, selected = "Horas_Estudio"),
-          numericInput("reg_nuevo_x", "Simular predicción para X =", value = 14.0, step = 1.0)
+          selectInput("reg_y", "Variable dependiente (Y):", choices = INIT_NUMS, selected = "Esperanza_Vida"),
+          selectInput("reg_x", "Variable predictora (X):", choices = INIT_NUMS, selected = "Acceso_Internet_Pct"),
+          numericInput("reg_nuevo_x", "Valor de X para predecir Y:", value = 75.0, step = 5.0)
         ),
         uiOutput("caja_prediccion_live")
       )
@@ -454,7 +419,7 @@ ui <- page_navbar(
     layout_column_wrap(
       width = 1 / 4,
       value_box(
-        title = "R² (Determinación)",
+        title = "R² (Ajuste)",
         value = textOutput("kpi_r2"),
         showcase = icon("percent"),
         theme = value_box_theme(bg = "#7A0000", fg = "#FFFFFF")
@@ -482,17 +447,17 @@ ui <- page_navbar(
     layout_columns(
       col_widths = c(6, 6),
       card(
-        card_header("Recta de Regresión e Intervalo de Confianza (95%)"),
+        card_header("Recta de Regresión (IC 95%)"),
         card_body(plotOutput("grafico_regresion", height = "360px"))
       ),
       card(
-        card_header("Diagnóstico: Residuos vs. Valores Ajustados"),
+        card_header("Residuos vs. Valores Ajustados"),
         card_body(plotOutput("grafico_residuos", height = "360px"))
       )
     ),
     br(),
     card(
-      card_header("Ecuación Estimada y Tabla de Coeficientes"),
+      card_header("Ecuación y Coeficientes Estimados"),
       card_body(
         uiOutput("ecuacion_regresion"),
         tableOutput("tabla_coeficientes")
@@ -506,26 +471,83 @@ ui <- page_navbar(
 # ==============================================================================
 server <- function(input, output, session) {
 
-  # 1. Dataset reactivo activo
-  datos_activos <- reactive({
-    if (input$fuente_datos == "academico") {
-      return(DATA_ACADEMICO)
-    } else if (input$fuente_datos == "ventas") {
-      return(DATA_VENTAS)
+  # Estado del archivo importado por el usuario (permite limpiar/cambiar)
+  archivo_cargado <- reactiveVal(NULL)
+
+  observeEvent(input$archivo_usuario, {
+    req(input$archivo_usuario)
+    ext <- tolower(tools::file_ext(input$archivo_usuario$name))
+    hojas <- if (ext %in% c("xlsx", "xls")) {
+      tryCatch(readxl::excel_sheets(input$archivo_usuario$datapath), error = function(e) character(0))
     } else {
-      req(input$archivo_csv)
-      df <- tryCatch(
-        read.csv(
-          input$archivo_csv$datapath,
-          sep = input$sep_csv,
-          stringsAsFactors = FALSE,
-          check.names = TRUE
-        ),
-        error = function(e) NULL
+      character(0)
+    }
+    archivo_cargado(list(
+      name = input$archivo_usuario$name,
+      datapath = input$archivo_usuario$datapath,
+      ext = ext,
+      hojas = hojas
+    ))
+  })
+
+  observeEvent(input$limpiar_archivo, {
+    archivo_cargado(NULL)
+  })
+
+  output$ui_opciones_archivo <- renderUI({
+    info <- archivo_cargado()
+    req(!is.null(info))
+    if (info$ext %in% c("xlsx", "xls")) {
+      if (length(info$hojas) > 1) {
+        selectInput("hoja_excel", "Hoja del libro Excel:", choices = info$hojas, selected = info$hojas[1])
+      } else {
+        tags$div(style = "font-size:0.8rem; color:#2F547E; margin-bottom:8px;", paste0("Hoja cargada: ", info$hojas[1]))
+      }
+    } else {
+      radioButtons(
+        "sep_csv",
+        "Separador CSV:",
+        choices = c("Coma (,)" = ",", "Punto y coma (;)" = ";", "Tab" = "\t"),
+        selected = ",",
+        inline = TRUE
       )
-      validate(need(!is.null(df) && nrow(df) > 0, "No se pudo leer el archivo CSV. Verifica el separador seleccionado."))
+    }
+  })
+
+  output$ui_btn_limpiar_archivo <- renderUI({
+    req(!is.null(archivo_cargado()))
+    actionButton(
+      "limpiar_archivo",
+      "Quitar archivo cargado",
+      icon = icon("rotate-left"),
+      class = "btn-sm btn-outline-danger w-100 mt-1"
+    )
+  })
+
+  # 1. Dataset reactivo activo (prioriza archivo importado por el usuario)
+  datos_activos <- reactive({
+    info <- archivo_cargado()
+    if (!is.null(info)) {
+      if (info$ext %in% c("xlsx", "xls")) {
+        hoja <- if (!is.null(input$hoja_excel) && input$hoja_excel %in% info$hojas) input$hoja_excel else 1
+        df <- tryCatch(
+          as.data.frame(readxl::read_excel(info$datapath, sheet = hoja), stringsAsFactors = FALSE),
+          error = function(e) NULL
+        )
+      } else {
+        sep_val <- if (!is.null(input$sep_csv)) input$sep_csv else ","
+        df <- tryCatch(
+          read.csv(info$datapath, sep = sep_val, stringsAsFactors = FALSE, check.names = TRUE, fileEncoding = "UTF-8"),
+          error = function(e) {
+            tryCatch(read.csv(info$datapath, sep = sep_val, stringsAsFactors = FALSE, check.names = TRUE), error = function(e2) NULL)
+          }
+        )
+      }
+      validate(need(!is.null(df) && nrow(df) > 0 && ncol(df) > 0, "No se pudo leer el archivo. Verifica que sea un Excel (.xlsx) o CSV válido."))
       return(df)
     }
+
+    if (input$fuente_publica == "latam") DATA_LATAM else DATA_MUNDO
   })
 
   cols_numericas <- reactive({
@@ -548,18 +570,18 @@ server <- function(input, output, session) {
     cats[vapply(cats, function(col) length(unique(na.omit(df[[col]]))) == 2, logical(1))]
   })
 
-  # Sincronizar selectores al cambiar dataset (sin flicker)
+  # Sincronizar selectores al cambiar de archivo o dataset
   observeEvent(datos_activos(), {
     df <- datos_activos()
     nums <- cols_numericas()
     cats <- cols_categoricas()
     bins <- cols_binarias()
 
-    def_y <- if ("Promedio_Notas" %in% nums) "Promedio_Notas" else if ("Ventas_USD" %in% nums) "Ventas_USD" else nums[1]
-    def_x <- if ("Horas_Estudio" %in% nums) "Horas_Estudio" else if ("Inversion_Marketing" %in% nums) "Inversion_Marketing" else nums[min(2, length(nums))]
-    def_cat1 <- if (length(cats) > 0) cats[1] else character(0)
-    def_cat2 <- if (length(cats) >= 2) cats[2] else def_cat1
-    def_bin <- if ("Modalidad" %in% bins) "Modalidad" else if ("Canal" %in% bins) "Canal" else if (length(bins) > 0) bins[1] else character(0)
+    def_y <- if ("Esperanza_Vida" %in% nums) "Esperanza_Vida" else if (length(nums) >= 1) nums[1] else character(0)
+    def_x <- if ("Acceso_Internet_Pct" %in% nums) "Acceso_Internet_Pct" else if (length(nums) >= 2) nums[2] else def_y
+    def_cat1 <- if ("Region" %in% cats) "Region" else if ("Pais" %in% cats) "Pais" else if (length(cats) > 0) cats[1] else character(0)
+    def_cat2 <- if ("Grupo_Economico" %in% cats) "Grupo_Economico" else if ("Periodo" %in% cats) "Periodo" else if (length(cats) >= 2) cats[2] else def_cat1
+    def_bin <- if ("Grupo_Economico" %in% bins) "Grupo_Economico" else if ("Periodo" %in% bins) "Periodo" else if (length(bins) > 0) bins[1] else character(0)
 
     updateSelectInput(session, "vis_num_x", choices = nums, selected = def_y)
     updateSelectInput(session, "vis_scatter_x", choices = nums, selected = def_x)
@@ -575,7 +597,7 @@ server <- function(input, output, session) {
     updateSelectInput(session, "hip_cat1", choices = cats, selected = def_cat1)
     updateSelectInput(session, "hip_cat2", choices = cats, selected = def_cat2)
     if (length(def_y) > 0 && def_y %in% names(df)) {
-      mu_sug <- round(mean(df[[def_y]], na.rm = TRUE) - 0.8 * sd(df[[def_y]], na.rm = TRUE) / 2, 1)
+      mu_sug <- round(mean(df[[def_y]], na.rm = TRUE) - 1.5, 1)
       updateNumericInput(session, "hip_mu0", value = mu_sug)
     }
 
@@ -586,20 +608,44 @@ server <- function(input, output, session) {
     }
   }, ignoreInit = TRUE)
 
-  # Badge sidebar
-  output$badge_dimensiones <- renderUI({
+  # Badge de fuente activa en sidebar
+  output$badge_fuente_activa <- renderUI({
     df <- datos_activos()
-    div(
-      style = "background:#F1F5F9; border-radius:8px; padding:8px 10px; font-size:0.83rem; color:#1E293B;",
-      tags$strong("Dimensiones actuales: "),
-      sprintf("%d filas × %d columnas", nrow(df), ncol(df))
-    )
+    info <- archivo_cargado()
+    if (!is.null(info)) {
+      hoja_txt <- if (info$ext %in% c("xlsx", "xls") && !is.null(input$hoja_excel)) paste0(" · Hoja: ", input$hoja_excel) else ""
+      div(
+        style = "background:#FDF2F2; border:1px solid #F1C4C4; border-left:4px solid #7A0000; border-radius:8px; padding:9px 11px; font-size:0.82rem; color:#540000;",
+        tags$strong("Documento importado:"), tags$br(),
+        paste0(info$name, hoja_txt), tags$br(),
+        tags$span(style = "color:#475569;", sprintf("%d filas × %d columnas", nrow(df), ncol(df)))
+      )
+    } else {
+      nombre_pub <- if (input$fuente_publica == "latam") "Banco Mundial — América Latina" else "Banco Mundial — Países"
+      div(
+        style = "background:#EBF1F8; border:1px solid #C8D7EA; border-left:4px solid #2F547E; border-radius:8px; padding:9px 11px; font-size:0.82rem; color:#1B3554;",
+        tags$strong("Datos públicos activos:"), tags$br(),
+        nombre_pub, tags$br(),
+        tags$span(style = "color:#475569;", sprintf("%d filas × %d columnas", nrow(df), ncol(df)))
+      )
+    }
   })
 
-  # Descarga CSV activo
-  output$descargar_csv <- downloadHandler(
+  # Descarga del Excel real de ejemplo (multi-hoja)
+  output$descargar_excel_ejemplo <- downloadHandler(
+    filename = function() "datos_reales_banco_mundial.xlsx",
+    content = function(file) {
+      writexl::write_xlsx(
+        list(Paises_Mundo = DATA_MUNDO, Latinoamerica_2005_2023 = DATA_LATAM),
+        path = file
+      )
+    }
+  )
+
+  # Exportar dataset activo en CSV
+  output$descargar_csv_activo <- downloadHandler(
     filename = function() {
-      paste0("statlab_", input$fuente_datos, "_", Sys.Date(), ".csv")
+      paste0("datos_exportados_", Sys.Date(), ".csv")
     },
     content = function(file) {
       write.csv(datos_activos(), file, row.names = FALSE, fileEncoding = "UTF-8")
@@ -609,47 +655,47 @@ server <- function(input, output, session) {
   # ----------------------------------------------------------------------------
   # KPIs e Inicio
   # ----------------------------------------------------------------------------
-  output$kpi_filas <- renderText({
-    format(nrow(datos_activos()), big.mark = ",")
-  })
-
-  output$kpi_cols <- renderText({
-    as.character(ncol(datos_activos()))
-  })
-
+  output$kpi_filas <- renderText(format(nrow(datos_activos()), big.mark = ","))
+  output$kpi_cols <- renderText(as.character(ncol(datos_activos())))
   output$kpi_tipos <- renderText({
     df <- datos_activos()
     n_num <- sum(vapply(df, is.numeric, logical(1)))
-    n_cat <- ncol(df) - n_num
-    paste0(n_num, " / ", n_cat)
+    paste0(n_num, " / ", ncol(df) - n_num)
   })
-
   output$kpi_completitud <- renderText({
     df <- datos_activos()
-    total_celdas <- nrow(df) * ncol(df)
-    pct <- if (total_celdas > 0) 100 * (1 - sum(is.na(df)) / total_celdas) else 100
+    tot <- nrow(df) * ncol(df)
+    pct <- if (tot > 0) 100 * (1 - sum(is.na(df)) / tot) else 100
     paste0(round(pct, 1), "%")
   })
 
   output$info_dataset_activa <- renderUI({
-    meta <- META_DATASETS[[input$fuente_datos]]
-    tagList(
-      tags$h5(meta$titulo, style = "color:#1B3554; font-weight:700; margin-bottom:6px;"),
-      tags$p(meta$descripcion, style = "color:#334155; font-size:0.93rem;"),
-      tags$strong("Preguntas de análisis sugeridas:", style = "color:#7A0000; font-size:0.9rem;"),
-      tags$ul(
-        style = "margin-top:6px; margin-bottom:0; color:#334155; font-size:0.89rem;",
-        lapply(meta$preguntas, tags$li)
+    info <- archivo_cargado()
+    if (!is.null(info)) {
+      hoja_txt <- if (info$ext %in% c("xlsx", "xls") && !is.null(input$hoja_excel)) paste0(" (hoja '", input$hoja_excel, "')") else ""
+      tagList(
+        tags$h5(paste0("Archivo cargado: ", info$name, hoja_txt), style = "color:#7A0000; font-weight:700; margin-bottom:6px;"),
+        tags$p("Los datos fueron importados directamente desde tu equipo. Todas las pestañas (tabla, gráficos, pruebas de hipótesis y regresión lineal) ya trabajan sobre estas columnas.", style = "color:#334155; font-size:0.93rem;")
       )
-    )
+    } else if (input$fuente_publica == "latam") {
+      tagList(
+        tags$h5("América Latina 2005–2023 — Banco Mundial (Datos Reales)", style = "color:#1B3554; font-weight:700; margin-bottom:6px;"),
+        tags$p("Serie histórica oficial obtenida de la API pública World Bank Open Data (api.worldbank.org) para 12 países latinoamericanos (Venezuela, Colombia, Brasil, Argentina, Chile, México, Perú, Ecuador, Uruguay, Costa Rica, Panamá y República Dominicana). Incluye esperanza de vida, acceso a internet, mortalidad infantil, urbanización y acceso eléctrico.", style = "color:#334155; font-size:0.93rem;")
+      )
+    } else {
+      tagList(
+        tags$h5("Indicadores de Desarrollo Mundial — Banco Mundial (Datos Reales)", style = "color:#1B3554; font-weight:700; margin-bottom:6px;"),
+        tags$p("Datos reales verificables de 183 países obtenidos directamente de World Bank Open Data (api.worldbank.org). Contiene región, clasificación de ingreso, esperanza de vida al nacer (años), PIB per cápita (USD), porcentaje de acceso a internet, mortalidad infantil (por cada 1.000 nacidos), población urbana (%) y población total (millones).", style = "color:#334155; font-size:0.93rem;")
+      )
+    }
   })
 
   output$preview_inicio <- renderTable({
-    head(datos_activos(), 6)
+    head(datos_activos(), 7)
   }, striped = TRUE, hover = TRUE, bordered = TRUE, spacing = "xs", width = "100%")
 
   # ----------------------------------------------------------------------------
-  # Explorador de Datos
+  # Datos y Estadísticos
   # ----------------------------------------------------------------------------
   output$tabla_datos <- renderDT({
     datatable(
@@ -679,7 +725,7 @@ server <- function(input, output, session) {
   }, striped = TRUE, hover = TRUE, bordered = TRUE, spacing = "s", width = "100%")
 
   # ----------------------------------------------------------------------------
-  # Visualización Interactiva
+  # Gráficos
   # ----------------------------------------------------------------------------
   objeto_grafico_vis <- reactive({
     df <- datos_activos()
@@ -697,8 +743,8 @@ server <- function(input, output, session) {
           scale_fill_manual(values = PALETA_STATLAB) +
           scale_color_manual(values = PALETA_STATLAB) +
           labs(
-            title = paste0("Distribución de ", input$vis_num_x, " por ", grp),
-            subtitle = paste0("Histograma de densidad (", bins, " intervalos) y curvas suavizadas comparativas"),
+            title = paste0("Distribución de ", input$vis_num_x, " según ", grp),
+            subtitle = paste0("Histograma de densidad (", bins, " intervalos) y curvas por grupo"),
             x = input$vis_num_x, y = "Densidad", fill = grp, color = grp
           ) +
           tema_statlab()
@@ -712,7 +758,7 @@ server <- function(input, output, session) {
           geom_vline(xintercept = med_val, color = "#1B3554", linetype = "dotted", linewidth = 1) +
           labs(
             title = paste0("Distribución de ", input$vis_num_x),
-            subtitle = sprintf("Media = %.2f (línea vinotinto discontinua) | Mediana = %.2f (línea azul punteada)", m_val, med_val),
+            subtitle = sprintf("Media = %.2f (línea vinotinto) | Mediana = %.2f (línea punteada)", m_val, med_val),
             x = input$vis_num_x, y = "Densidad"
           ) +
           tema_statlab()
@@ -721,15 +767,15 @@ server <- function(input, output, session) {
     } else if (tipo == "box") {
       req(input$vis_num_x, input$vis_box_grp, input$vis_num_x %in% names(df), input$vis_box_grp %in% names(df))
       p <- ggplot(df, aes(x = factor(.data[[input$vis_box_grp]]), y = .data[[input$vis_num_x]], fill = factor(.data[[input$vis_box_grp]]))) +
-        geom_boxplot(alpha = 0.80, outlier.color = "#DC2626", outlier.size = 2.2, width = 0.52) +
+        geom_boxplot(alpha = 0.80, outlier.color = "#7A0000", outlier.size = 2.2, width = 0.52) +
         scale_fill_manual(values = PALETA_STATLAB) +
         labs(
-          title = paste0("Comparación de ", input$vis_num_x, " según ", input$vis_box_grp),
-          subtitle = "Diagrama de caja con mediana, rango intercuartílico y dispersión de observaciones",
+          title = paste0("Comparación de ", input$vis_num_x, " por ", input$vis_box_grp),
+          subtitle = "Mediana, cuartiles (Q1–Q3) y valores atípicos",
           x = input$vis_box_grp, y = input$vis_num_x
         ) +
         tema_statlab() +
-        theme(legend.position = "none")
+        theme(legend.position = "none", axis.text.x = element_text(angle = if (length(unique(df[[input$vis_box_grp]])) > 4) 18 else 0, hjust = if (length(unique(df[[input$vis_box_grp]])) > 4) 1 else 0.5))
 
       if (isTRUE(input$vis_puntos)) {
         p <- p + geom_jitter(width = 0.14, alpha = 0.35, color = "#0F172A", size = 1.6)
@@ -748,7 +794,7 @@ server <- function(input, output, session) {
           labs(color = cgrp)
       } else {
         p <- ggplot(df, aes(x = .data[[input$vis_scatter_x]], y = .data[[input$vis_num_y]])) +
-          geom_point(color = "#1B365D", alpha = 0.76, size = 2.6)
+          geom_point(color = "#2F547E", alpha = 0.76, size = 2.6)
       }
 
       if (isTRUE(input$vis_tendencia)) {
@@ -762,8 +808,8 @@ server <- function(input, output, session) {
 
       p +
         labs(
-          title = paste0("Relación entre ", input$vis_scatter_x, " y ", input$vis_num_y),
-          subtitle = sprintf("Coeficiente de correlación de Pearson r = %.3f (R² = %.1f%%)", r_val, 100 * r_val^2),
+          title = paste0(input$vis_num_y, " vs. ", input$vis_scatter_x),
+          subtitle = sprintf("Correlación de Pearson r = %.3f (R² = %.1f%%)", r_val, 100 * r_val^2),
           x = input$vis_scatter_x, y = input$vis_num_y
         ) +
         tema_statlab()
@@ -776,10 +822,11 @@ server <- function(input, output, session) {
           geom_bar(position = "dodge", alpha = 0.90) +
           scale_fill_manual(values = PALETA_STATLAB) +
           labs(
-            title = paste0("Frecuencias de ", input$vis_cat_x, " por ", sub_grp),
-            x = input$vis_cat_x, y = "Frecuencia (Conteo)", fill = sub_grp
+            title = paste0("Frecuencia de ", input$vis_cat_x, " por ", sub_grp),
+            x = input$vis_cat_x, y = "Cantidad", fill = sub_grp
           ) +
-          tema_statlab()
+          tema_statlab() +
+          theme(axis.text.x = element_text(angle = 18, hjust = 1))
       } else {
         df_cnt <- df %>% count(.data[[input$vis_cat_x]], name = "Conteo")
         names(df_cnt)[1] <- "Cat"
@@ -787,12 +834,12 @@ server <- function(input, output, session) {
           geom_col(width = 0.60, alpha = 0.92) +
           scale_fill_manual(values = PALETA_STATLAB) +
           labs(
-            title = paste0("Frecuencia por categoría — ", input$vis_cat_x),
-            subtitle = paste0("Total de observaciones válidas: ", sum(df_cnt$Conteo)),
-            x = input$vis_cat_x, y = "Frecuencia (Conteo)"
+            title = paste0("Conteo por categoría — ", input$vis_cat_x),
+            subtitle = paste0("Observaciones válidas: ", sum(df_cnt$Conteo)),
+            x = input$vis_cat_x, y = "Cantidad"
           ) +
           tema_statlab() +
-          theme(legend.position = "none")
+          theme(legend.position = "none", axis.text.x = element_text(angle = if (nrow(df_cnt) > 4) 18 else 0, hjust = if (nrow(df_cnt) > 4) 1 else 0.5))
         if (isTRUE(input$vis_etiquetas)) {
           p <- p + geom_text(aes(label = Conteo), vjust = -0.45, fontface = "bold", color = "#1E293B", size = 4) +
             expand_limits(y = max(df_cnt$Conteo) * 1.12)
@@ -806,52 +853,34 @@ server <- function(input, output, session) {
     objeto_grafico_vis()
   }, res = 110)
 
-  output$interpretacion_grafico <- renderUI({
+  output$nota_grafico <- renderUI({
     df <- datos_activos()
     tipo <- input$tipo_grafico
     texto <- ""
     if (tipo == "hist" && !is.null(input$vis_num_x) && input$vis_num_x %in% names(df)) {
       x <- na.omit(df[[input$vis_num_x]])
-      texto <- sprintf(
-        "Interpretación automática: '%s' presenta una media de %.2f, mediana de %.2f y desviación estándar de %.2f (rango de %.2f a %.2f).",
-        input$vis_num_x, mean(x), median(x), sd(x), min(x), max(x)
-      )
+      texto <- sprintf("Resumen: Media = %.2f | Mediana = %.2f | DE = %.2f | Rango = [%.2f, %.2f] (n = %d).", mean(x), median(x), sd(x), min(x), max(x), length(x))
     } else if (tipo == "scatter" && !is.null(input$vis_scatter_x) && !is.null(input$vis_num_y) &&
                input$vis_scatter_x %in% names(df) && input$vis_num_y %in% names(df)) {
       r_val <- cor(df[[input$vis_scatter_x]], df[[input$vis_num_y]], use = "complete.obs")
-      fuerza <- if (abs(r_val) >= 0.7) "fuerte" else if (abs(r_val) >= 0.4) "moderada" else "débil"
-      sentido <- if (r_val >= 0) "positiva" else "negativa"
-      texto <- sprintf(
-        "Interpretación automática: Se observa una correlación lineal %s y %s entre '%s' y '%s' (r = %.3f).",
-        fuerza, sentido, input$vis_scatter_x, input$vis_num_y, r_val
-      )
+      texto <- sprintf("Correlación lineal de Pearson entre %s y %s: r = %.3f (R² = %.1f%%).", input$vis_scatter_x, input$vis_num_y, r_val, 100 * r_val^2)
     } else if (tipo == "box" && !is.null(input$vis_num_x) && !is.null(input$vis_box_grp) &&
                input$vis_num_x %in% names(df) && input$vis_box_grp %in% names(df)) {
       res <- df %>%
         group_by(.data[[input$vis_box_grp]]) %>%
         summarise(media = mean(.data[[input$vis_num_x]], na.rm = TRUE), .groups = "drop") %>%
         arrange(desc(media))
-      texto <- sprintf(
-        "Interpretación automática: El grupo con mayor media en '%s' es '%s' (%.2f), frente a '%s' (%.2f).",
-        input$vis_num_x, res[[1]][1], res$media[1], res[[1]][nrow(res)], res$media[nrow(res)]
-      )
+      texto <- sprintf("Media más alta: %s (%.2f) | Media más baja: %s (%.2f).", res[[1]][1], res$media[1], res[[1]][nrow(res)], res$media[nrow(res)])
     } else if (tipo == "bar" && !is.null(input$vis_cat_x) && input$vis_cat_x %in% names(df)) {
       tb <- sort(table(df[[input$vis_cat_x]]), decreasing = TRUE)
-      texto <- sprintf(
-        "Interpretación automática: La categoría predominante en '%s' es '%s' con %d registros (%.1f%% del total).",
-        input$vis_cat_x, names(tb)[1], as.integer(tb[1]), 100 * as.integer(tb[1]) / sum(tb)
-      )
+      texto <- sprintf("Categoría más frecuente: %s con %d registros (%.1f%%).", names(tb)[1], as.integer(tb[1]), 100 * as.integer(tb[1]) / sum(tb))
     }
     if (nzchar(texto)) div(class = "insight-note", texto)
   })
 
   output$descargar_grafico <- downloadHandler(
-    filename = function() {
-      paste0("statlab_grafico_", input$tipo_grafico, "_", Sys.Date(), ".png")
-    },
-    content = function(file) {
-      ggsave(file, plot = objeto_grafico_vis(), width = 10, height = 6, dpi = 180, bg = "#FFFFFF")
-    }
+    filename = function() paste0("grafico_", input$tipo_grafico, "_", Sys.Date(), ".png"),
+    content = function(file) ggsave(file, plot = objeto_grafico_vis(), width = 10, height = 6, dpi = 180, bg = "#FFFFFF")
   )
 
   # ----------------------------------------------------------------------------
@@ -876,14 +905,14 @@ server <- function(input, output, session) {
         estadistico = unname(tst$statistic), df_val = unname(tst$parameter),
         pval = tst$p.value, alpha = alpha, alt = alt,
         resumen = data.frame(
-          Indicador = c("Variable analizada", "Tamaño muestral (n)", "Media muestral", "Valor hipotético (μ₀)", "Estadístico t", "Grados de libertad", "p-valor", paste0("IC ", round((1 - alpha) * 100), "%")),
+          Indicador = c("Variable", "Tamaño muestral (n)", "Media muestral", "Valor μ₀", "Estadístico t", "Grados de libertad", "p-valor", paste0("IC ", round((1 - alpha) * 100), "%")),
           Valor = c(input$hip_num, as.character(length(x)), sprintf("%.3f", mean(x)), sprintf("%.3f", input$hip_mu0), sprintf("%.4f", unname(tst$statistic)), sprintf("%.1f", unname(tst$parameter)), fmt_pval(tst$p.value), sprintf("[%.3f, %.3f]", tst$conf.int[1], tst$conf.int[2])),
           stringsAsFactors = FALSE
         ),
         conclusion = if (rechaza) {
-          sprintf("Con α = %.2f (p = %s < %.2f), existe evidencia estadística suficiente para rechazar H₀. La media real de '%s' difiere significativamente de %.2f.", alpha, fmt_pval(tst$p.value), alpha, input$hip_num, input$hip_mu0)
+          sprintf("Con α = %.2f (p = %s), se rechaza H₀: la media de '%s' (%.2f) difiere significativamente de %.2f.", alpha, fmt_pval(tst$p.value), input$hip_num, mean(x), input$hip_mu0)
         } else {
-          sprintf("Con α = %.2f (p = %s ≥ %.2f), no existe evidencia suficiente para rechazar H₀. La media observada (%.2f) es compatible con μ₀ = %.2f.", alpha, fmt_pval(tst$p.value), alpha, mean(x), input$hip_mu0)
+          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: la media observada (%.2f) no difiere significativamente de %.2f.", alpha, fmt_pval(tst$p.value), mean(x), input$hip_mu0)
         }
       )
 
@@ -892,7 +921,7 @@ server <- function(input, output, session) {
       alt <- input$hip_alternativa
       sub_df <- df[!is.na(df[[input$hip_num]]) & !is.na(df[[input$hip_grupo]]), ]
       grupos <- unique(sub_df[[input$hip_grupo]])
-      validate(need(length(grupos) == 2, "La variable de agrupación debe tener exactamente 2 categorías."))
+      validate(need(length(grupos) == 2, "La variable de agrupación debe tener exactamente 2 grupos."))
       f_test <- as.formula(paste0("`", input$hip_num, "` ~ `", input$hip_grupo, "`"))
       tst <- t.test(f_test, data = sub_df, alternative = alt, conf.level = 1 - alpha)
       simb <- switch(alt, two.sided = "≠", less = "<", greater = ">")
@@ -905,21 +934,21 @@ server <- function(input, output, session) {
         estadistico = unname(tst$statistic), df_val = unname(tst$parameter),
         pval = tst$p.value, alpha = alpha, alt = alt,
         resumen = data.frame(
-          Indicador = c("Variable numérica", "Variable de agrupación", paste0("Media (", g_names[1], ")"), paste0("Media (", g_names[2], ")"), "Diferencia de medias", "Estadístico t (Welch)", "Grados de libertad", "p-valor", paste0("IC ", round((1 - alpha) * 100), "% diferencia")),
-          Valor = c(input$hip_num, input$hip_grupo, sprintf("%.3f", unname(tst$estimate[1])), sprintf("%.3f", unname(tst$estimate[2])), sprintf("%.3f", unname(tst$estimate[1] - tst$estimate[2])), sprintf("%.4f", unname(tst$statistic)), sprintf("%.1f", unname(tst$parameter)), fmt_pval(tst$p.value), sprintf("[%.3f, %.3f]", tst$conf.int[1], tst$conf.int[2])),
+          Indicador = c("Variable numérica", "Agrupación", paste0("Media (", g_names[1], ")"), paste0("Media (", g_names[2], ")"), "Diferencia", "Estadístico t (Welch)", "Grados de libertad", "p-valor", paste0("IC ", round((1 - alpha) * 100), "% diferencia")),
+          Valor = c(input$hip_num, input$hip_grupo, sprintf("%.2f", unname(tst$estimate[1])), sprintf("%.2f", unname(tst$estimate[2])), sprintf("%.2f", unname(tst$estimate[1] - tst$estimate[2])), sprintf("%.3f", unname(tst$statistic)), sprintf("%.1f", unname(tst$parameter)), fmt_pval(tst$p.value), sprintf("[%.2f, %.2f]", tst$conf.int[1], tst$conf.int[2])),
           stringsAsFactors = FALSE
         ),
         conclusion = if (rechaza) {
-          sprintf("Con α = %.2f (p = %s), se rechaza H₀: existe una diferencia estadísticamente significativa en '%s' entre %s (%.2f) y %s (%.2f).", alpha, fmt_pval(tst$p.value), input$hip_num, g_names[1], tst$estimate[1], g_names[2], tst$estimate[2])
+          sprintf("Con α = %.2f (p = %s), se rechaza H₀: hay una diferencia estadísticamente significativa en '%s' entre %s (%.2f) y %s (%.2f).", alpha, fmt_pval(tst$p.value), input$hip_num, g_names[1], tst$estimate[1], g_names[2], tst$estimate[2])
         } else {
-          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: no hay evidencia de diferencia significativa en '%s' entre %s y %s.", alpha, fmt_pval(tst$p.value), input$hip_num, g_names[1], g_names[2])
+          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: no hay diferencia estadísticamente significativa entre %s y %s.", alpha, fmt_pval(tst$p.value), g_names[1], g_names[2])
         }
       )
 
     } else if (tipo == "shapiro") {
       req(input$hip_num, input$hip_num %in% names(df))
       x <- na.omit(df[[input$hip_num]])
-      validate(need(length(x) >= 3 && length(x) <= 5000, "Shapiro-Wilk requiere entre 3 y 5000 observaciones."))
+      validate(need(length(x) >= 3 && length(x) <= 5000, "Shapiro-Wilk requiere entre 3 y 5000 registros."))
       tst <- shapiro.test(x)
       rechaza <- tst$p.value < alpha
       list(
@@ -929,38 +958,38 @@ server <- function(input, output, session) {
         estadistico = unname(tst$statistic), pval = tst$p.value, alpha = alpha,
         x_vals = x, var_name = input$hip_num,
         resumen = data.frame(
-          Indicador = c("Variable evaluada", "Tamaño muestral (n)", "Estadístico W de Shapiro-Wilk", "p-valor", "Nivel α"),
+          Indicador = c("Variable", "Tamaño muestral (n)", "Estadístico W", "p-valor", "Nivel α"),
           Valor = c(input$hip_num, as.character(length(x)), sprintf("%.4f", unname(tst$statistic)), fmt_pval(tst$p.value), sprintf("%.2f", alpha)),
           stringsAsFactors = FALSE
         ),
         conclusion = if (rechaza) {
           sprintf("Con α = %.2f (p = %s), se rechaza el supuesto de normalidad para '%s'.", alpha, fmt_pval(tst$p.value), input$hip_num)
         } else {
-          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: los datos de '%s' son estadísticamente compatibles con una distribución normal.", alpha, fmt_pval(tst$p.value), input$hip_num)
+          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: la distribución de '%s' es compatible con normalidad.", alpha, fmt_pval(tst$p.value), input$hip_num)
         }
       )
 
     } else {
       req(input$hip_cat1, input$hip_cat2, input$hip_cat1 %in% names(df), input$hip_cat2 %in% names(df))
-      validate(need(input$hip_cat1 != input$hip_cat2, "Selecciona dos variables categóricas distintas."))
+      validate(need(input$hip_cat1 != input$hip_cat2, "Elige dos variables categóricas distintas."))
       tbl <- table(df[[input$hip_cat1]], df[[input$hip_cat2]])
       tst <- suppressWarnings(chisq.test(tbl))
       rechaza <- tst$p.value < alpha
       list(
         tipo = tipo, rechaza = rechaza,
         h0 = paste0("H₀: '", input$hip_cat1, "' y '", input$hip_cat2, "' son independientes"),
-        h1 = paste0("H₁: Existe asociación entre '", input$hip_cat1, "' y '", input$hip_cat2, "'"),
+        h1 = paste0("H₁: Existe relación entre '", input$hip_cat1, "' y '", input$hip_cat2, "'"),
         estadistico = unname(tst$statistic), df_val = unname(tst$parameter),
         pval = tst$p.value, alpha = alpha,
         resumen = data.frame(
           Indicador = c("Variable 1", "Variable 2", "Estadístico χ²", "Grados de libertad", "p-valor", "Nivel α"),
-          Valor = c(input$hip_cat1, input$hip_cat2, sprintf("%.4f", unname(tst$statistic)), as.character(unname(tst$parameter)), fmt_pval(tst$p.value), sprintf("%.2f", alpha)),
+          Valor = c(input$hip_cat1, input$hip_cat2, sprintf("%.3f", unname(tst$statistic)), as.character(unname(tst$parameter)), fmt_pval(tst$p.value), sprintf("%.2f", alpha)),
           stringsAsFactors = FALSE
         ),
         conclusion = if (rechaza) {
-          sprintf("Con α = %.2f (p = %s), se rechaza la independencia: existe asociación significativa entre '%s' y '%s'.", alpha, fmt_pval(tst$p.value), input$hip_cat1, input$hip_cat2)
+          sprintf("Con α = %.2f (p = %s), se rechaza H₀: existe asociación significativa entre '%s' y '%s'.", alpha, fmt_pval(tst$p.value), input$hip_cat1, input$hip_cat2)
         } else {
-          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: no hay evidencia estadística suficiente de asociación entre '%s' y '%s'.", alpha, fmt_pval(tst$p.value), input$hip_cat1, input$hip_cat2)
+          sprintf("Con α = %.2f (p = %s), no se rechaza H₀: no hay evidencia de asociación entre '%s' y '%s'.", alpha, fmt_pval(tst$p.value), input$hip_cat1, input$hip_cat2)
         }
       )
     }
@@ -969,7 +998,7 @@ server <- function(input, output, session) {
   output$banner_decision_hip <- renderUI({
     res <- resultado_hipotesis()
     cls <- if (res$rechaza) "decision-box decision-reject" else "decision-box decision-keep"
-    etiqueta <- if (res$rechaza) "DECISIÓN: SE RECHAZA LA HIPÓTESIS NULA (H₀)" else "DECISIÓN: NO SE RECHAZA LA HIPÓTESIS NULA (H₀)"
+    etiqueta <- if (res$rechaza) "RESULTADO: SE RECHAZA H₀" else "RESULTADO: NO SE RECHAZA H₀"
     div(
       class = cls,
       div(class = "decision-title", etiqueta),
@@ -998,17 +1027,17 @@ server <- function(input, output, session) {
     res <- resultado_hipotesis()
     div(
       class = "insight-note",
-      sprintf("Regla de decisión: Si el p-valor (%s) es menor que α (%.2f), el resultado cae en la región de rechazo y se rechaza H₀.", fmt_pval(res$pval), res$alpha)
+      sprintf("Criterio: si p-valor (%s) < α (%.2f), el estadístico cae en la zona de rechazo y se rechaza H₀.", fmt_pval(res$pval), res$alpha)
     )
   })
 
   # ----------------------------------------------------------------------------
-  # Regresión Lineal y Predicción
+  # Regresión Lineal
   # ----------------------------------------------------------------------------
   modelo_lm <- reactive({
     df <- datos_activos()
     req(input$reg_y, input$reg_x, input$reg_y %in% names(df), input$reg_x %in% names(df))
-    validate(need(input$reg_y != input$reg_x, "Selecciona dos variables numéricas distintas para X y Y."))
+    validate(need(input$reg_y != input$reg_x, "Elige dos variables numéricas distintas para X y Y."))
     f_lm <- as.formula(paste0("`", input$reg_y, "` ~ `", input$reg_x, "`"))
     lm(f_lm, data = df)
   })
@@ -1024,7 +1053,7 @@ server <- function(input, output, session) {
       layout_columns(
         col_widths = c(5, 7),
         div(
-          tags$div(style = "font-size:0.84rem; color:#475569; font-weight:600;", paste0("Valor predicho para ", input$reg_y, ":")),
+          tags$div(style = "font-size:0.84rem; color:#475569; font-weight:600;", paste0("Valor estimado de ", input$reg_y, ":")),
           div(class = "prediction-value", sprintf("%.2f", pred[1, "fit"]))
         ),
         div(
@@ -1032,32 +1061,23 @@ server <- function(input, output, session) {
           tags$strong("Intervalo de predicción (95%): "),
           sprintf("[%.2f , %.2f]", pred[1, "lwr"], pred[1, "upr"]),
           tags$br(),
-          sprintf("Calculado en tiempo real para %s = %.2f mediante el modelo lineal ajustado.", input$reg_x, input$reg_nuevo_x)
+          sprintf("Estimación obtenida para %s = %.2f.", input$reg_x, input$reg_nuevo_x)
         )
       )
     )
   })
 
-  output$kpi_r2 <- renderText({
-    paste0(round(100 * summary(modelo_lm())$r.squared, 1), "%")
-  })
-
+  output$kpi_r2 <- renderText(paste0(round(100 * summary(modelo_lm())$r.squared, 1), "%"))
   output$kpi_cor <- renderText({
     df <- datos_activos()
     req(input$reg_x, input$reg_y, input$reg_x %in% names(df), input$reg_y %in% names(df))
     sprintf("%.3f", cor(df[[input$reg_x]], df[[input$reg_y]], use = "complete.obs"))
   })
-
-  output$kpi_rmse <- renderText({
-    res <- residuals(modelo_lm())
-    sprintf("%.3f", sqrt(mean(res^2)))
-  })
-
+  output$kpi_rmse <- renderText(sprintf("%.3f", sqrt(mean(residuals(modelo_lm())^2))))
   output$kpi_fpval <- renderText({
     s <- summary(modelo_lm())
     fstat <- s$fstatistic
-    pval <- pf(fstat[1], fstat[2], fstat[3], lower.tail = FALSE)
-    fmt_pval(unname(pval))
+    fmt_pval(unname(pf(fstat[1], fstat[2], fstat[3], lower.tail = FALSE)))
   })
 
   output$grafico_regresion <- renderPlot({
@@ -1070,7 +1090,7 @@ server <- function(input, output, session) {
       geom_smooth(method = "lm", formula = y ~ x, se = TRUE, color = "#7A0000", fill = "#F5D0D0", linewidth = 1.2) +
       labs(
         title = paste0(input$reg_y, " vs. ", input$reg_x),
-        subtitle = sprintf("Ajuste lineal OLS | R² = %.3f", summary(mod)$r.squared),
+        subtitle = sprintf("Ajuste por mínimos cuadrados | R² = %.3f", summary(mod)$r.squared),
         x = input$reg_x, y = input$reg_y
       ) +
       tema_statlab()
@@ -1087,7 +1107,7 @@ server <- function(input, output, session) {
         ) +
         annotate(
           "label", x = input$reg_nuevo_x, y = y_hat,
-          label = sprintf("Pred: %.2f", y_hat),
+          label = sprintf("Est: %.2f", y_hat),
           vjust = -0.8, fill = "#7A0000", color = "#FFFFFF", fontface = "bold", size = 3.5
         )
     }
@@ -1103,7 +1123,7 @@ server <- function(input, output, session) {
       geom_smooth(method = "loess", se = FALSE, color = "#7A0000", linewidth = 1, formula = y ~ x) +
       labs(
         title = "Residuos vs. Valores Ajustados",
-        subtitle = "Diagnóstico de linealidad y homocedasticidad alrededor de cero",
+        subtitle = "Verificación de linealidad y dispersión alrededor de cero",
         x = "Valores ajustados (Ŷ)",
         y = "Residuos (Y - Ŷ)"
       ) +

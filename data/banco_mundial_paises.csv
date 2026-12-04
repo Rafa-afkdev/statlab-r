@@ -1,0 +1,184 @@
+"Codigo_ISO","Pais","Region","Nivel_Ingreso","Grupo_Economico","Esperanza_Vida","PIB_per_Capita_USD","Acceso_Internet_Pct","Mortalidad_Infantil","Poblacion_Urbana_Pct","Poblacion_Millones"
+"AFG","Afghanistan","Medio Oriente y Norte de África","Ingreso Bajo","En Desarrollo",66.29,416.9,16.09,48.3,25.7,42.65
+"ALB","Albania","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",79.78,11374,85.86,8.3,58.55,2.38
+"DZA","Algeria","Medio Oriente y Norte de África","Ingreso Medio Alto","En Desarrollo",76.47,5753,77.42,19.5,75.28,46.81
+"AND","Andorra","Europa y Asia Central","Ingreso Alto","Ingreso Alto",84.19,49357.4,94.4,2.4,88.89,0.08
+"AGO","Angola","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",64.81,2720.8,40.7,32.1,70.66,37.89
+"ATG","Antigua and Barbuda","América Latina y Caribe","Ingreso Alto","Ingreso Alto",77.77,23059.8,72.73,7,24.39,0.09
+"ARG","Argentina","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",77.54,13969.8,89.67,8,92.27,45.7
+"ARM","Armenia","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",78.32,8556.2,81.34,8.5,65.81,3.03
+"AUS","Australia","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",83.05,64610,96.13,3.1,87.6,27.19
+"AUT","Austria","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82,58268.9,94.92,2.8,69.47,9.18
+"AZE","Azerbaijan","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",74.58,7294.6,90.44,12.5,58.57,10.2
+"BHS","Bahamas, The","América Latina y Caribe","Ingreso Alto","Ingreso Alto",74.71,39455.4,92.47,11.1,81.32,0.4
+"BHR","Bahrain","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",81.42,29717.1,100,7.3,100,1.59
+"BGD","Bangladesh","Asia del Sur","Ingreso Medio Bajo","En Desarrollo",74.93,2593.4,53.42,24.4,32.68,173.56
+"BRB","Barbados","América Latina y Caribe","Ingreso Alto","Ingreso Alto",76.33,26897.2,70.36,9.1,59.54,0.28
+"BLR","Belarus","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",74.37,8605.6,94.26,1.8,79.16,9.13
+"BEL","Belgium","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.3,56581.9,95.78,3.1,87.61,11.86
+"BLZ","Belize","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",73.74,7681.2,80.01,10.8,41.75,0.42
+"BEN","Benin","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",60.96,1485.4,33.98,45.2,52.55,14.46
+"BTN","Bhutan","Asia del Sur","Ingreso Medio Bajo","En Desarrollo",73.26,4228.1,91.28,13.7,42.56,0.79
+"BOL","Bolivia","América Latina y Caribe","Ingreso Medio Bajo","En Desarrollo",68.74,4421.2,79.7,14.2,71.24,12.41
+"BIH","Bosnia and Herzegovina","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",78.04,9397.9,86.1,5.5,52.12,3.16
+"BWA","Botswana","África Subsahariana","Ingreso Medio Alto","En Desarrollo",69.29,7649.8,57.46,32.1,67.46,2.52
+"BRA","Brazil","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",76.02,10310.5,84.46,12.3,87.9,212
+"BRN","Brunei Darussalam","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",75.5,33153.5,96.3,8.6,74.9,0.46
+"BGR","Bulgaria","Europa y Asia Central","Ingreso Alto","Ingreso Alto",75.76,17596.9,82.44,4.6,73.95,6.44
+"BFA","Burkina Faso","África Subsahariana","Ingreso Bajo","En Desarrollo",61.29,982.5,28.25,43.6,28.34,23.55
+"BDI","Burundi","África Subsahariana","Ingreso Bajo","En Desarrollo",63.82,216.2,8.6,30.5,24.83,14.05
+"CPV","Cabo Verde","África Subsahariana","Ingreso Medio Alto","En Desarrollo",76.22,5170.2,74.74,10.6,76.77,0.52
+"KHM","Cambodia","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",70.82,2627.9,68.48,16.4,40.87,17.64
+"CMR","Cameroon","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",63.97,1830,46.26,40.2,55.4,29.12
+"CAN","Canada","América del Norte","Ingreso Alto","Ingreso Alto",82.11,55015.7,94.35,4.7,82.7,41.26
+"CAF","Central African Republic","África Subsahariana","Ingreso Bajo","En Desarrollo",57.67,516.2,13.78,58.8,44.12,5.33
+"TCD","Chad","África Subsahariana","Ingreso Bajo","En Desarrollo",55.24,980.7,12.63,56.3,26.93,20.3
+"CHL","Chile","América Latina y Caribe","Ingreso Alto","Ingreso Alto",81.36,16659,95.59,5.8,89,19.76
+"CHN","China","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",78.02,13293.1,92,4.1,65.89,1408.97
+"COL","Colombia","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",77.91,7951.1,79.35,10.5,78.52,52.89
+"COM","Comoros","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",67.02,1857.9,32.52,35,33.54,0.87
+"COD","Congo, Dem. Rep.","África Subsahariana","Ingreso Bajo","En Desarrollo",62.07,692.9,19.67,56.4,44.75,109.28
+"COG","Congo, Rep.","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",66,2482.2,47.25,27,63.89,6.33
+"CRI","Costa Rica","América Latina y Caribe","Ingreso Alto","Ingreso Alto",81,18853.3,87.17,9.1,79.31,5.13
+"CIV","Cote d'Ivoire","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",62.11,2727.9,41.43,44.8,53.97,31.93
+"HRV","Croatia","Europa y Asia Central","Ingreso Alto","Ingreso Alto",78.93,24049.9,83.63,4.1,57.52,3.87
+"CUB","Cuba","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",78.26,9605.3,70.48,6.8,77.17,10.98
+"CYP","Cyprus","Europa y Asia Central","Ingreso Alto","Ingreso Alto",81.82,38674.3,89.6,4.1,66.68,1.36
+"CZE","Czechia","Europa y Asia Central","Ingreso Alto","Ingreso Alto",79.98,31827.8,87.69,2.1,72.79,10.91
+"DNK","Denmark","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.25,71026.5,99.77,3.5,88.7,5.98
+"DJI","Djibouti","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",66.2,3552.7,65.3,43,72.91,1.17
+"DMA","Dominica","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",71.29,10405.3,82.05,33.3,73.54,0.07
+"DOM","Dominican Republic","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",73.87,10875.7,91,27.7,72.41,11.43
+"ECU","Ecuador","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",77.58,6826.5,77.17,10.9,63.24,18.14
+"EGY","Egypt, Arab Rep.","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",71.81,3338.5,74.65,20.8,42.8,116.54
+"SLV","El Salvador","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",72.3,5503.1,66.48,8.8,75.07,6.34
+"GNQ","Equatorial Guinea","África Subsahariana","Ingreso Medio Alto","En Desarrollo",63.91,7003.6,63.3,47.6,71.36,1.89
+"EST","Estonia","Europa y Asia Central","Ingreso Alto","Ingreso Alto",79.3,31428.4,92.24,1.5,70.7,1.37
+"SWZ","Eswatini","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",64.26,3909.6,63.4,42.2,26.25,1.24
+"ETH","Ethiopia","África Subsahariana","Ingreso Bajo","En Desarrollo",67.6,1133.9,21.94,34.5,23.62,132.06
+"FJI","Fiji","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",67.46,6425.7,74.71,23.5,59.08,0.93
+"FIN","Finland","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.34,53155.5,93.72,1.9,74.26,5.62
+"FRA","France","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.98,46103.1,88.65,3.4,78.8,68.55
+"GAB","Gabon","África Subsahariana","Ingreso Medio Alto","En Desarrollo",68.51,8230,68.72,25.9,91.86,2.54
+"GMB","Gambia, The","África Subsahariana","Ingreso Bajo","En Desarrollo",66.06,871.3,49.49,32.7,64.3,2.76
+"GEO","Georgia","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",74.66,8967.7,83.8,7.5,61.08,3.81
+"DEU","Germany","Europa y Asia Central","Ingreso Alto","Ingreso Alto",80.79,56103.7,93.5,3.1,82.02,83.52
+"GHA","Ghana","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",65.69,2419.3,72.18,27.5,58.37,34.43
+"GRC","Greece","Europa y Asia Central","Ingreso Alto","Ingreso Alto",81.84,24626.1,86.27,3.2,79,10.41
+"GRD","Grenada","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",75.37,11528.9,70.16,16.4,36.56,0.12
+"GTM","Guatemala","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",72.75,6150.9,60.22,17.2,55.95,18.41
+"GIN","Guinea","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",60.9,1695,33.3,59.8,38.07,14.75
+"GNB","Guinea-Bissau","África Subsahariana","Ingreso Bajo","En Desarrollo",64.25,998.4,29.78,42.1,46.11,2.2
+"GUY","Guyana","América Latina y Caribe","Ingreso Alto","Ingreso Alto",70.32,29675.3,83,23.2,26.48,0.83
+"HTI","Haiti","América Latina y Caribe","Ingreso Medio Bajo","En Desarrollo",65.12,2060.4,47.86,39,55.04,11.77
+"HND","Honduras","América Latina y Caribe","Ingreso Medio Bajo","En Desarrollo",73.04,3416,58.62,12.8,58.79,10.83
+"HUN","Hungary","Europa y Asia Central","Ingreso Alto","Ingreso Alto",76.72,23305.4,93.78,3.1,70.49,9.56
+"ISL","Iceland","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.81,85863.1,98.21,2.1,94.18,0.39
+"IND","India","Asia del Sur","Ingreso Medio Bajo","En Desarrollo",72.23,2592,64.94,23.3,35.38,1450.94
+"IDN","Indonesia","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",71.29,4925.4,72.78,15.2,58.75,283.49
+"IRN","Iran, Islamic Rep.","Medio Oriente y Norte de África","Ingreso Medio Alto","En Desarrollo",77.85,5190.2,85.34,10.3,77.02,91.57
+"IRQ","Iraq","Medio Oriente y Norte de África","Ingreso Medio Alto","En Desarrollo",72.42,6073.6,81.47,20.1,69.89,46.04
+"IRL","Ireland","Europa y Asia Central","Ingreso Alto","Ingreso Alto",83.01,112895,97.19,3.4,64.35,5.4
+"ISR","Israel","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",83.2,54216.5,88.18,2.7,91.54,10
+"ITA","Italy","Europa y Asia Central","Ingreso Alto","Ingreso Alto",83.95,40429.6,89.22,2.3,69.6,58.95
+"JAM","Jamaica","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",71.61,7753.8,90.11,16.4,58.93,2.84
+"JPN","Japan","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",84.04,33797.1,85.54,1.8,92.19,123.98
+"JOR","Jordan","Medio Oriente y Norte de África","Ingreso Medio Alto","En Desarrollo",77.98,5073.9,95.62,12,92.95,11.55
+"KAZ","Kazakhstan","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",74.53,14154.6,93.39,7.4,62.07,20.59
+"KEN","Kenya","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",63.83,2133.5,34.98,34.2,31.89,56.43
+"KIR","Kiribati","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",66.6,2551,89.44,38.8,62.46,0.13
+"KOR","Korea, Rep.","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",83.63,36238.6,97.9,2.3,81.17,51.75
+"KWT","Kuwait","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",84.58,32855.7,99.75,7,100,4.9
+"KGZ","Kyrgyz Republic","Europa y Asia Central","Ingreso Medio Bajo","En Desarrollo",72.4,2514.8,92.03,14.8,34.72,7.22
+"LAO","Lao PDR","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",69.22,2124,65.59,27.2,39.56,7.77
+"LVA","Latvia","Europa y Asia Central","Ingreso Alto","Ingreso Alto",76.43,23579,92.71,2.2,68.48,1.87
+"LBN","Lebanon","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",77.94,4473.3,80.63,15.3,90.7,5.81
+"LSO","Lesotho","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",57.8,1023,51.8,56.3,43.68,2.34
+"LBR","Liberia","África Subsahariana","Ingreso Bajo","En Desarrollo",62.32,851.5,32.23,63.2,55.54,5.61
+"LBY","Libya","Medio Oriente y Norte de África","Ingreso Medio Alto","En Desarrollo",71.12,6569.2,81.95,7.9,87.89,7.38
+"LTU","Lithuania","Europa y Asia Central","Ingreso Alto","Ingreso Alto",77.2,29603.8,89.16,2.8,68.83,2.89
+"LUX","Luxembourg","Europa y Asia Central","Ingreso Alto","Ingreso Alto",83.2,137781.7,98.76,1.9,94.84,0.68
+"MDG","Madagascar","África Subsahariana","Ingreso Bajo","En Desarrollo",63.84,550.4,18.68,43,32.43,31.96
+"MWI","Malawi","África Subsahariana","Ingreso Bajo","En Desarrollo",67.56,522.4,18.96,38,17.27,21.66
+"MYS","Malaysia","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",76.82,11874.4,98.02,7,76.92,35.56
+"MDV","Maldives","Asia del Sur","Ingreso Medio Alto","En Desarrollo",81.28,13379.4,85.24,4.7,42,0.53
+"MLI","Mali","África Subsahariana","Ingreso Bajo","En Desarrollo",60.67,1093.3,36.8,47.5,31.61,24.48
+"MLT","Malta","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",82.96,44023.6,93.86,4.7,95.65,0.57
+"MHL","Marshall Islands","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",67.08,7590.3,65.92,22.7,78.73,0.04
+"MRT","Mauritania","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",68.71,2104.5,45.78,30.2,60.61,5.17
+"MUS","Mauritius","África Subsahariana","Ingreso Medio Alto","En Desarrollo",73.79,11990.9,73.31,13.8,39.02,1.25
+"MEX","Mexico","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",75.26,13988,83.12,12.1,79.75,130.86
+"FSM","Micronesia, Fed. Sts.","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",67.36,4251.7,39.52,20.3,22.46,0.11
+"MDA","Moldova","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",71.33,7578.9,77.37,15.1,43.52,2.4
+"MCO","Monaco","Europa y Asia Central","Ingreso Alto","Ingreso Alto",86.5,288001.6,99.04,2.2,100,0.04
+"MNG","Mongolia","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",72.4,6750.6,85.12,11.2,70.96,3.52
+"MNE","Montenegro","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",77.89,13270.2,88.88,1.9,65.54,0.62
+"MAR","Morocco","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",75.49,4153.2,91.2,14.7,62.8,38.08
+"MOZ","Mozambique","África Subsahariana","Ingreso Bajo","En Desarrollo",63.8,657,20.53,43.7,36.43,34.63
+"MMR","Myanmar","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",67.09,1359.1,45.45,32.8,30.45,54.5
+"NAM","Namibia","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",67.52,4501.8,64.87,36.4,50.41,3.03
+"NRU","Naoero","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",62.28,14048.2,83.01,7.7,100,0.01
+"NPL","Nepal","Asia del Sur","Ingreso Medio Bajo","En Desarrollo",70.64,1460.3,46.32,22.2,66.77,29.65
+"NLD","Netherlands","Europa y Asia Central","Ingreso Alto","Ingreso Alto",81.97,67465.3,97.01,3.4,95.64,17.99
+"NZL","New Zealand","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",82.01,49432.4,93.52,4,83.94,5.29
+"NIC","Nicaragua","América Latina y Caribe","Ingreso Medio Bajo","En Desarrollo",75.1,2847.9,61.4,9.4,59.26,6.92
+"NER","Niger","África Subsahariana","Ingreso Bajo","En Desarrollo",61.43,729.9,15.56,65.6,18.05,27.03
+"NGA","Nigeria","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",54.63,1084.2,41.21,69.8,62.98,232.68
+"MKD","North Macedonia","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",76.62,9291.9,93.6,2.5,62.56,1.82
+"NOR","Norway","Europa y Asia Central","Ingreso Alto","Ingreso Alto",83.16,89889,99,2,83.33,5.57
+"OMN","Oman","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",80.25,20285.2,95.25,8.3,79.44,5.28
+"PAK","Pakistan","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",67.8,1479.5,57.25,48.2,39.17,251.27
+"PLW","Palau","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",69.38,18169.1,83.93,18.6,79.21,0.02
+"PAN","Panama","América Latina y Caribe","Ingreso Alto","Ingreso Alto",79.78,19161.2,72.77,12,66,4.52
+"PNG","Papua New Guinea","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",66.26,2912.5,18.81,31.3,15.41,10.58
+"PRY","Paraguay","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",73.98,6456.6,81.58,14.5,69.86,6.93
+"PER","Peru","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",77.94,8526.3,81.96,11,85.19,34.22
+"PHL","Philippines","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",69.95,3985.3,67.26,21.7,55.45,115.84
+"POL","Poland","Europa y Asia Central","Ingreso Alto","Ingreso Alto",78.41,25103.6,88.58,3.6,59.97,36.56
+"PRT","Portugal","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.38,29328.3,88.49,2.7,61.33,10.69
+"QAT","Qatar","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",82.52,75685.1,98.09,4.8,99.32,2.86
+"ROU","Romania","Europa y Asia Central","Ingreso Alto","Ingreso Alto",76.46,20080.2,91.29,6,52.17,19.05
+"RUS","Russian Federation","Europa y Asia Central","Ingreso Alto","Ingreso Alto",73.44,14961.9,94.36,4.1,75.11,143.67
+"RWA","Rwanda","África Subsahariana","Ingreso Bajo","En Desarrollo",68.02,1059.9,31.7,29.4,29.88,14.26
+"SMR","San Marino","Europa y Asia Central","Ingreso Alto","Ingreso Alto",85.82,59871.3,97.35,1.2,97.16,0.03
+"STP","Sao Tome and Principe","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",69.91,3502.6,59.12,9.2,68.87,0.24
+"SAU","Saudi Arabia","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",78.98,35527.8,100,4.7,84.46,35.3
+"SEN","Senegal","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",68.92,1738.7,60.12,28.9,55.24,18.5
+"SRB","Serbia","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",75.97,13677.8,87.69,4.6,62.38,6.59
+"SYC","Seychelles","África Subsahariana","Ingreso Alto","Ingreso Alto",76.3,18364.5,87.82,12.9,45.29,0.12
+"SLE","Sierra Leone","África Subsahariana","Ingreso Bajo","En Desarrollo",61.96,806.7,25.1,54.6,45.36,8.64
+"SGP","Singapore","Asia Oriental y Pacífico","Ingreso Alto","Ingreso Alto",83.35,94896.6,94.38,2.2,100,6.04
+"SVK","Slovak Republic","Europa y Asia Central","Ingreso Alto","Ingreso Alto",78.37,25992.7,89.83,5.3,53.19,5.42
+"SVN","Slovenia","Europa y Asia Central","Ingreso Alto","Ingreso Alto",82.29,34301,90.76,1.8,55.76,2.13
+"SLB","Solomon Islands","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",70.69,1933.6,29.04,16.4,30.66,0.82
+"SOM","Somalia, Fed. Rep.","África Subsahariana","Ingreso Bajo","En Desarrollo",58.97,629.5,27.94,65.4,54.62,19.01
+"ZAF","South Africa","África Subsahariana","Ingreso Medio Alto","En Desarrollo",66.31,6267.2,78.36,24.2,63.69,64.01
+"ESP","Spain","Europa y Asia Central","Ingreso Alto","Ingreso Alto",83.89,35326.8,95.76,2.6,80.32,48.85
+"LKA","Sri Lanka","Asia del Sur","Ingreso Medio Alto","En Desarrollo",77.67,4545.4,54.59,5.2,20.3,21.92
+"KNA","St. Kitts and Nevis","América Latina y Caribe","Ingreso Alto","Ingreso Alto",72.28,23960.7,76.88,13.9,31.8,0.05
+"LCA","St. Lucia","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",72.85,14493.7,68.21,15.8,29.1,0.18
+"VCT","St. Vincent and the Grenadines","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",71.38,11501.2,76.19,10.2,47.85,0.1
+"SUR","Suriname","América Latina y Caribe","Ingreso Medio Alto","En Desarrollo",73.76,6961.8,87.4,14.8,65.76,0.63
+"SWE","Sweden","Europa y Asia Central","Ingreso Alto","Ingreso Alto",84.06,57222.7,95.53,2,88.86,10.57
+"CHE","Switzerland","Europa y Asia Central","Ingreso Alto","Ingreso Alto",84.41,107702.1,97.34,3.4,85.46,9.01
+"TJK","Tajikistan","Europa y Asia Central","Ingreso Medio Bajo","En Desarrollo",71.93,1362,55.79,23.5,26.18,10.59
+"TZA","Tanzania","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",67.21,1192.6,31.16,28.7,36.17,68.56
+"THA","Thailand","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",76.56,7386.6,90.87,7.7,61.87,71.67
+"TLS","Timor-Leste","Asia Oriental y Pacífico","Ingreso Medio Bajo","En Desarrollo",67.9,1332,35.04,34.6,28.66,1.4
+"TGO","Togo","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",62.94,1266.1,39.48,34.8,43.81,8.41
+"TON","Tonga","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",73.07,6215.4,67.44,7.8,21.15,0.1
+"TTO","Trinidad and Tobago","América Latina y Caribe","Ingreso Alto","Ingreso Alto",73.62,18733.4,82.16,17,53.96,1.37
+"TUN","Tunisia","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",76.71,4187.6,76.5,9.7,70.36,12.28
+"TUR","Turkiye","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",77.42,15892.7,87.31,8,89.34,85.52
+"UGA","Uganda","África Subsahariana","Ingreso Bajo","En Desarrollo",68.49,1077.9,8.95,35.9,31.28,50.02
+"UKR","Ukraine","Europa y Asia Central","Ingreso Medio Alto","En Desarrollo",74.69,5391.6,82.47,7.6,69.53,37.86
+"ARE","United Arab Emirates","Medio Oriente y Norte de África","Ingreso Alto","Ingreso Alto",83.07,50273.5,100,3.8,85.82,10.99
+"GBR","United Kingdom","Europa y Asia Central","Ingreso Alto","Ingreso Alto",81.39,53341.3,95.47,4.1,83.24,69.28
+"USA","United States","América del Norte","Ingreso Alto","Ingreso Alto",78.89,86169.7,94.69,5.5,80.12,340
+"URY","Uruguay","América Latina y Caribe","Ingreso Alto","Ingreso Alto",78.29,24308.5,91.99,6.2,95.6,3.39
+"UZB","Uzbekistan","Europa y Asia Central","Ingreso Medio Bajo","En Desarrollo",72.53,3337.5,89.51,12.8,51,36.36
+"VEN","Venezuela","América Latina y Caribe","Ingreso Medio Bajo","En Desarrollo",72.67,4244.5,76.68,21.2,89.29,28.41
+"VNM","Viet Nam","Asia Oriental y Pacífico","Ingreso Medio Alto","En Desarrollo",74.74,4716.7,84.15,12,38.49,100.99
+"PSE","West Bank and Gaza","Medio Oriente y Norte de África","Ingreso Medio Bajo","En Desarrollo",69.21,3028.3,86.64,17,87.12,5.29
+"ZMB","Zambia","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",66.53,1187.1,17.1,34.6,45.47,21.31
+"ZWE","Zimbabwe","África Subsahariana","Ingreso Medio Bajo","En Desarrollo",63.06,2496.2,41.64,62.4,39.89,16.63

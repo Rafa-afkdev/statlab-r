@@ -1,0 +1,227 @@
+Pais,Subregion,Periodo,Anio,Esperanza_Vida,Acceso_Internet_Pct,Mortalidad_Infantil,Poblacion_Urbana_Pct,Acceso_Electricidad_Pct
+Argentina,Cono Sur,2005-2014,2005,75.23,17.72,14.4,90.12,96.7
+Argentina,Cono Sur,2005-2014,2006,75.28,20.93,14.0,90.3,97.0
+Argentina,Cono Sur,2005-2014,2007,74.78,25.95,13.6,90.48,97.2
+Argentina,Cono Sur,2005-2014,2008,75.43,28.11,13.2,90.65,97.5
+Argentina,Cono Sur,2005-2014,2009,75.58,34.0,12.8,90.82,97.8
+Argentina,Cono Sur,2005-2014,2010,75.68,45.0,12.4,90.99,98.8
+Argentina,Cono Sur,2005-2014,2011,76.1,51.0,11.9,91.11,99.0
+Argentina,Cono Sur,2005-2014,2012,75.8,55.8,11.4,91.2,99.1
+Argentina,Cono Sur,2005-2014,2013,75.83,59.9,10.9,91.3,99.3
+Argentina,Cono Sur,2005-2014,2014,76.27,64.7,10.4,91.4,100.0
+Argentina,Cono Sur,2015-2023,2015,76.6,68.04,10.0,91.49,99.7
+Argentina,Cono Sur,2015-2023,2016,76.11,70.97,9.7,91.59,99.9
+Argentina,Cono Sur,2015-2023,2017,76.54,74.29,9.4,91.68,100.0
+Argentina,Cono Sur,2015-2023,2018,76.77,77.7,9.1,91.77,100.0
+Argentina,Cono Sur,2015-2023,2019,76.85,79.95,8.9,91.86,100.0
+Argentina,Cono Sur,2015-2023,2020,75.88,85.51,8.7,91.94,100.0
+Argentina,Cono Sur,2015-2023,2021,73.95,87.15,8.5,92.03,100.0
+Argentina,Cono Sur,2015-2023,2022,75.81,88.38,8.4,92.11,100.0
+Argentina,Cono Sur,2015-2023,2023,77.39,89.23,8.2,92.19,100.0
+Brasil,Cono Sur,2005-2014,2005,71.83,21.02,21.0,82.98,97.1
+Brasil,Cono Sur,2005-2014,2006,72.3,28.18,19.7,83.27,97.6
+Brasil,Cono Sur,2005-2014,2007,72.73,30.88,18.6,83.54,98.1
+Brasil,Cono Sur,2005-2014,2008,73.11,33.83,17.6,83.8,98.5
+Brasil,Cono Sur,2005-2014,2009,73.46,39.22,16.7,84.07,98.9
+Brasil,Cono Sur,2005-2014,2010,73.78,40.65,16.0,84.34,98.6
+Brasil,Cono Sur,2005-2014,2011,74.05,45.69,15.3,84.62,99.3
+Brasil,Cono Sur,2005-2014,2012,74.33,48.56,14.8,84.9,99.5
+Brasil,Cono Sur,2005-2014,2013,74.61,51.04,14.4,85.17,99.6
+Brasil,Cono Sur,2005-2014,2014,74.82,54.55,14.0,85.43,99.7
+Brasil,Cono Sur,2015-2023,2015,75.11,58.33,13.7,85.69,99.7
+Brasil,Cono Sur,2015-2023,2016,75.08,60.87,14.6,85.95,99.7
+Brasil,Cono Sur,2015-2023,2017,75.38,67.47,13.3,86.2,99.8
+Brasil,Cono Sur,2015-2023,2018,75.63,70.43,13.1,86.44,99.7
+Brasil,Cono Sur,2015-2023,2019,75.81,73.91,12.9,86.68,99.8
+Brasil,Cono Sur,2015-2023,2020,74.51,81.34,12.8,86.91,99.7
+Brasil,Cono Sur,2015-2023,2021,73.04,80.69,12.7,87.14,99.5
+Brasil,Cono Sur,2015-2023,2022,74.87,80.53,12.6,87.35,100.0
+Brasil,Cono Sur,2015-2023,2023,75.85,84.15,12.4,87.62,99.8
+Chile,Cono Sur,2005-2014,2005,78.46,31.18,7.7,86.78,97.7
+Chile,Cono Sur,2005-2014,2006,78.53,34.5,7.7,86.81,99.4
+Chile,Cono Sur,2005-2014,2007,78.65,35.9,7.6,86.84,98.0
+Chile,Cono Sur,2005-2014,2008,78.75,37.3,7.6,86.88,98.2
+Chile,Cono Sur,2005-2014,2009,78.89,41.56,7.5,86.91,99.6
+Chile,Cono Sur,2005-2014,2010,79.09,45.0,7.5,86.96,99.5
+Chile,Cono Sur,2005-2014,2011,79.24,52.25,7.4,87.01,99.6
+Chile,Cono Sur,2005-2014,2012,79.22,55.05,7.3,87.08,100.0
+Chile,Cono Sur,2005-2014,2013,79.55,58.0,7.1,87.18,99.6
+Chile,Cono Sur,2005-2014,2014,79.71,61.11,6.9,87.31,100.0
+Chile,Cono Sur,2015-2023,2015,80.01,76.63,6.8,87.47,99.7
+Chile,Cono Sur,2015-2023,2016,80.3,83.56,6.7,87.63,100.0
+Chile,Cono Sur,2015-2023,2017,80.61,82.33,6.5,87.8,99.7
+Chile,Cono Sur,2015-2023,2018,80.56,84.9,6.3,87.96,100.0
+Chile,Cono Sur,2015-2023,2019,80.32,85.02,6.0,88.13,100.0
+Chile,Cono Sur,2015-2023,2020,79.35,87.46,5.8,88.3,100.0
+Chile,Cono Sur,2015-2023,2021,78.88,90.23,5.8,88.47,100.0
+Chile,Cono Sur,2015-2023,2022,79.18,92.32,5.9,88.64,100.0
+Chile,Cono Sur,2015-2023,2023,81.17,94.46,5.9,88.82,100.0
+Colombia,Andina / Caribe,2005-2014,2005,73.16,11.01,18.7,76.0,96.8
+Colombia,Andina / Caribe,2005-2014,2006,73.5,15.34,18.2,76.16,95.7
+Colombia,Andina / Caribe,2005-2014,2007,73.75,21.8,17.7,76.31,96.0
+Colombia,Andina / Caribe,2005-2014,2008,74.21,25.6,17.2,76.46,96.8
+Colombia,Andina / Caribe,2005-2014,2009,74.53,30.0,16.7,76.6,96.1
+Colombia,Andina / Caribe,2005-2014,2010,74.88,36.5,16.2,76.72,96.8
+Colombia,Andina / Caribe,2005-2014,2011,75.18,40.35,15.7,76.84,96.7
+Colombia,Andina / Caribe,2005-2014,2012,75.61,48.98,15.2,76.94,97.0
+Colombia,Andina / Caribe,2005-2014,2013,75.83,51.7,14.8,77.03,97.8
+Colombia,Andina / Caribe,2005-2014,2014,75.95,52.57,14.3,77.11,97.8
+Colombia,Andina / Caribe,2015-2023,2015,76.07,55.9,13.9,77.16,98.2
+Colombia,Andina / Caribe,2015-2023,2016,76.23,58.14,13.5,77.2,98.4
+Colombia,Andina / Caribe,2015-2023,2017,76.42,62.26,13.1,77.22,98.5
+Colombia,Andina / Caribe,2015-2023,2018,76.58,64.13,12.7,77.28,98.5
+Colombia,Andina / Caribe,2015-2023,2019,76.79,65.01,12.3,77.46,99.4
+Colombia,Andina / Caribe,2015-2023,2020,74.76,69.8,11.9,77.64,99.7
+Colombia,Andina / Caribe,2015-2023,2021,72.7,73.03,11.5,77.83,100.0
+Colombia,Andina / Caribe,2015-2023,2022,76.51,72.8,11.2,78.05,100.0
+Colombia,Andina / Caribe,2015-2023,2023,77.72,77.34,10.8,78.28,98.7
+Costa Rica,Centroamérica y Norte,2005-2014,2005,78.88,22.07,9.7,64.9,99.1
+Costa Rica,Centroamérica y Norte,2005-2014,2006,79.05,25.1,9.6,66.17,99.1
+Costa Rica,Centroamérica y Norte,2005-2014,2007,79.1,28.4,9.5,67.47,99.2
+Costa Rica,Centroamérica y Norte,2005-2014,2008,79.18,32.29,9.4,68.79,99.3
+Costa Rica,Centroamérica y Norte,2005-2014,2009,79.37,34.33,9.2,70.14,99.4
+Costa Rica,Centroamérica y Norte,2005-2014,2010,79.35,36.5,9.0,71.51,99.0
+Costa Rica,Centroamérica y Norte,2005-2014,2011,79.62,39.21,8.8,72.84,99.2
+Costa Rica,Centroamérica y Norte,2005-2014,2012,79.92,47.5,8.5,73.39,99.5
+Costa Rica,Centroamérica y Norte,2005-2014,2013,80.19,45.96,8.2,73.94,99.6
+Costa Rica,Centroamérica y Norte,2005-2014,2014,80.23,53.0,8.0,74.49,99.4
+Costa Rica,Centroamérica y Norte,2015-2023,2015,80.41,59.76,7.8,75.02,99.4
+Costa Rica,Centroamérica y Norte,2015-2023,2016,79.99,65.88,7.7,75.54,99.5
+Costa Rica,Centroamérica y Norte,2015-2023,2017,79.99,71.58,7.7,76.05,99.6
+Costa Rica,Centroamérica y Norte,2015-2023,2018,80.09,73.48,7.8,76.55,99.7
+Costa Rica,Centroamérica y Norte,2015-2023,2019,80.3,81.2,7.9,77.04,99.7
+Costa Rica,Centroamérica y Norte,2015-2023,2020,79.72,80.53,8.1,77.52,99.9
+Costa Rica,Centroamérica y Norte,2015-2023,2021,78.05,82.75,8.3,77.99,100.0
+Costa Rica,Centroamérica y Norte,2015-2023,2022,79.32,82.6,8.6,78.44,100.0
+Costa Rica,Centroamérica y Norte,2015-2023,2023,80.8,85.4,8.8,78.88,100.0
+República Dominicana,Andina / Caribe,2005-2014,2005,71.04,11.48,31.0,67.58,90.1
+República Dominicana,Andina / Caribe,2005-2014,2006,71.05,14.84,30.8,69.33,90.1
+República Dominicana,Andina / Caribe,2005-2014,2007,71.1,17.66,30.6,71.02,96.9
+República Dominicana,Andina / Caribe,2005-2014,2008,71.33,20.82,30.5,72.49,97.6
+República Dominicana,Andina / Caribe,2005-2014,2009,71.59,27.72,30.5,73.59,97.9
+República Dominicana,Andina / Caribe,2005-2014,2010,72.04,31.4,30.5,74.16,98.1
+República Dominicana,Andina / Caribe,2005-2014,2011,72.5,38.0,30.6,74.24,97.9
+República Dominicana,Andina / Caribe,2005-2014,2012,72.82,42.32,30.6,74.24,97.9
+República Dominicana,Andina / Caribe,2005-2014,2013,73.04,45.9,30.8,74.23,98.4
+República Dominicana,Andina / Caribe,2005-2014,2014,73.14,49.58,30.9,74.19,98.5
+República Dominicana,Andina / Caribe,2015-2023,2015,72.98,54.22,31.0,74.14,98.6
+República Dominicana,Andina / Caribe,2015-2023,2016,72.89,63.87,31.2,74.05,98.9
+República Dominicana,Andina / Caribe,2015-2023,2017,73.37,67.57,31.2,73.93,100.0
+República Dominicana,Andina / Caribe,2015-2023,2018,73.56,74.82,31.1,73.76,98.9
+República Dominicana,Andina / Caribe,2015-2023,2019,73.11,79.72,30.9,73.54,99.0
+República Dominicana,Andina / Caribe,2015-2023,2020,72.64,81.62,30.4,73.26,100.0
+República Dominicana,Andina / Caribe,2015-2023,2021,71.76,85.24,29.8,72.92,98.1
+República Dominicana,Andina / Caribe,2015-2023,2022,74.21,81.51,29.1,72.42,98.1
+República Dominicana,Andina / Caribe,2015-2023,2023,73.72,86.13,28.4,72.36,99.6
+Ecuador,Andina / Caribe,2005-2014,2005,73.91,5.99,19.5,62.01,95.8
+Ecuador,Andina / Caribe,2005-2014,2006,74.01,7.2,18.8,62.21,96.3
+Ecuador,Andina / Caribe,2005-2014,2007,74.23,10.8,18.1,62.39,96.8
+Ecuador,Andina / Caribe,2005-2014,2008,74.71,18.8,17.4,62.54,97.2
+Ecuador,Andina / Caribe,2005-2014,2009,74.9,24.6,16.7,62.66,96.5
+Ecuador,Andina / Caribe,2005-2014,2010,75.19,29.03,16.0,62.74,97.5
+Ecuador,Andina / Caribe,2005-2014,2011,75.18,31.37,15.3,62.79,96.9
+Ecuador,Andina / Caribe,2005-2014,2012,75.49,35.14,14.6,62.84,97.2
+Ecuador,Andina / Caribe,2005-2014,2013,75.83,40.28,14.0,62.88,98.0
+Ecuador,Andina / Caribe,2005-2014,2014,76.14,45.59,13.4,62.92,99.0
+Ecuador,Andina / Caribe,2015-2023,2015,76.22,48.94,12.9,62.96,98.8
+Ecuador,Andina / Caribe,2015-2023,2016,76.09,54.06,12.5,62.99,98.7
+Ecuador,Andina / Caribe,2015-2023,2017,76.22,55.8,12.2,63.02,99.2
+Ecuador,Andina / Caribe,2015-2023,2018,77.25,57.5,11.9,63.04,98.7
+Ecuador,Andina / Caribe,2015-2023,2019,77.29,59.2,11.7,63.06,99.1
+Ecuador,Andina / Caribe,2015-2023,2020,72.0,70.7,11.5,63.08,98.8
+Ecuador,Andina / Caribe,2015-2023,2021,72.75,69.11,11.3,63.09,100.0
+Ecuador,Andina / Caribe,2015-2023,2022,76.58,69.72,11.2,63.09,100.0
+Ecuador,Andina / Caribe,2015-2023,2023,77.39,72.69,11.1,63.13,98.7
+México,Centroamérica y Norte,2005-2014,2005,73.63,17.21,19.5,76.47,98.9
+México,Centroamérica y Norte,2005-2014,2006,73.75,19.52,18.9,76.5,99.1
+México,Centroamérica y Norte,2005-2014,2007,73.8,20.81,18.4,76.5,97.9
+México,Centroamérica y Norte,2005-2014,2008,73.69,21.71,17.9,76.51,98.9
+México,Centroamérica y Norte,2005-2014,2009,73.63,26.34,17.4,76.51,98.3
+México,Centroamérica y Norte,2005-2014,2010,73.72,31.05,17.0,76.52,99.2
+México,Centroamérica y Norte,2005-2014,2011,73.92,37.18,16.6,76.57,99.0
+México,Centroamérica y Norte,2005-2014,2012,74.13,39.75,16.2,76.66,99.1
+México,Centroamérica y Norte,2005-2014,2013,74.29,43.46,15.8,76.8,99.1
+México,Centroamérica y Norte,2005-2014,2014,74.4,44.39,15.4,76.97,99.2
+México,Centroamérica y Norte,2015-2023,2015,74.43,57.43,15.0,77.19,99.0
+México,Centroamérica y Norte,2015-2023,2016,74.38,59.54,14.7,77.44,99.5
+México,Centroamérica y Norte,2015-2023,2017,74.26,53.03,14.4,77.72,100.0
+México,Centroamérica y Norte,2015-2023,2018,74.3,56.66,14.0,78.03,99.5
+México,Centroamérica y Norte,2015-2023,2019,74.53,69.63,13.7,78.36,99.6
+México,Centroamérica y Norte,2015-2023,2020,70.45,71.49,13.4,78.68,99.4
+México,Centroamérica y Norte,2015-2023,2021,69.75,75.63,13.1,78.93,100.0
+México,Centroamérica y Norte,2015-2023,2022,73.97,78.63,12.8,79.2,100.0
+México,Centroamérica y Norte,2015-2023,2023,75.07,81.18,12.4,79.47,99.7
+Panamá,Centroamérica y Norte,2005-2014,2005,75.16,11.48,17.4,64.07,84.1
+Panamá,Centroamérica y Norte,2005-2014,2006,75.43,17.35,16.9,64.36,84.8
+Panamá,Centroamérica y Norte,2005-2014,2007,75.67,22.29,16.3,64.6,85.5
+Panamá,Centroamérica y Norte,2005-2014,2008,75.94,33.82,15.8,64.81,86.3
+Panamá,Centroamérica y Norte,2005-2014,2009,76.23,39.08,15.3,64.97,87.0
+Panamá,Centroamérica y Norte,2005-2014,2010,76.42,40.1,14.9,65.09,86.8
+Panamá,Centroamérica y Norte,2005-2014,2011,76.66,42.7,14.5,65.19,88.6
+Panamá,Centroamérica y Norte,2005-2014,2012,76.88,40.3,14.2,65.28,89.3
+Panamá,Centroamérica y Norte,2005-2014,2013,77.13,44.03,14.0,65.37,89.1
+Panamá,Centroamérica y Norte,2005-2014,2014,77.36,44.92,13.8,65.45,90.8
+Panamá,Centroamérica y Norte,2015-2023,2015,77.58,51.21,13.6,65.53,91.6
+Panamá,Centroamérica y Norte,2015-2023,2016,77.77,54.0,13.5,65.6,92.4
+Panamá,Centroamérica y Norte,2015-2023,2017,77.9,59.95,13.3,65.66,93.7
+Panamá,Centroamérica y Norte,2015-2023,2018,78.27,61.81,12.9,65.71,93.8
+Panamá,Centroamérica y Norte,2015-2023,2019,78.51,63.63,12.6,65.75,93.9
+Panamá,Centroamérica y Norte,2015-2023,2020,76.33,64.82,12.2,65.79,95.3
+Panamá,Centroamérica y Norte,2015-2023,2021,77.0,66.04,12.0,65.81,95.3
+Panamá,Centroamérica y Norte,2015-2023,2022,79.32,67.28,11.9,65.82,95.0
+Panamá,Centroamérica y Norte,2015-2023,2023,79.59,68.55,11.9,65.86,97.0
+Perú,Andina / Caribe,2005-2014,2005,71.99,17.1,21.3,74.82,77.2
+Perú,Andina / Caribe,2005-2014,2006,72.34,20.7,20.1,75.28,80.2
+Perú,Andina / Caribe,2005-2014,2007,72.75,25.2,19.1,75.76,82.0
+Perú,Andina / Caribe,2005-2014,2008,72.74,30.57,18.1,76.27,84.7
+Perú,Andina / Caribe,2005-2014,2009,72.63,31.4,17.3,76.82,86.4
+Perú,Andina / Caribe,2005-2014,2010,72.89,34.77,16.5,77.4,88.1
+Perú,Andina / Caribe,2005-2014,2011,73.33,36.01,15.8,78.01,89.7
+Perú,Andina / Caribe,2005-2014,2012,73.98,38.2,15.2,78.65,91.1
+Perú,Andina / Caribe,2005-2014,2013,74.59,39.2,14.7,79.31,92.1
+Perú,Andina / Caribe,2005-2014,2014,75.26,40.24,14.2,79.99,92.9
+Perú,Andina / Caribe,2015-2023,2015,75.73,40.85,13.8,80.7,93.9
+Perú,Andina / Caribe,2015-2023,2016,75.95,45.46,13.4,81.42,94.2
+Perú,Andina / Caribe,2015-2023,2017,75.96,50.45,13.1,82.19,94.8
+Perú,Andina / Caribe,2015-2023,2018,76.02,55.05,12.8,82.69,95.2
+Perú,Andina / Caribe,2015-2023,2019,76.28,59.95,12.5,83.1,95.6
+Perú,Andina / Caribe,2015-2023,2020,73.83,65.25,12.2,83.53,96.2
+Perú,Andina / Caribe,2015-2023,2021,71.6,71.11,11.9,83.95,95.6
+Perú,Andina / Caribe,2015-2023,2022,76.83,74.67,11.6,84.37,96.2
+Perú,Andina / Caribe,2015-2023,2023,77.74,79.48,11.3,84.78,96.2
+Uruguay,Cono Sur,2005-2014,2005,75.83,20.09,12.4,92.08,98.0
+Uruguay,Cono Sur,2005-2014,2006,75.89,29.4,11.7,92.48,98.5
+Uruguay,Cono Sur,2005-2014,2007,76.15,34.0,10.9,92.96,98.7
+Uruguay,Cono Sur,2005-2014,2008,76.28,39.3,10.2,93.46,98.8
+Uruguay,Cono Sur,2005-2014,2009,76.67,41.8,9.7,93.93,99.1
+Uruguay,Cono Sur,2005-2014,2010,76.69,46.4,9.2,94.33,99.3
+Uruguay,Cono Sur,2005-2014,2011,76.61,51.4,8.9,94.6,99.2
+Uruguay,Cono Sur,2005-2014,2012,76.69,54.45,8.5,94.76,99.6
+Uruguay,Cono Sur,2005-2014,2013,76.95,57.69,8.2,94.88,99.6
+Uruguay,Cono Sur,2005-2014,2014,77.19,61.46,7.9,94.99,99.7
+Uruguay,Cono Sur,2015-2023,2015,77.28,64.57,7.5,95.08,99.7
+Uruguay,Cono Sur,2015-2023,2016,77.35,66.4,7.1,95.16,99.7
+Uruguay,Cono Sur,2015-2023,2017,77.62,70.32,6.8,95.23,99.8
+Uruguay,Cono Sur,2015-2023,2018,77.53,80.73,6.5,95.29,99.8
+Uruguay,Cono Sur,2015-2023,2019,77.5,83.35,6.2,95.35,99.9
+Uruguay,Cono Sur,2015-2023,2020,78.38,85.47,6.1,95.4,100.0
+Uruguay,Cono Sur,2015-2023,2021,75.43,87.64,6.1,95.45,100.0
+Uruguay,Cono Sur,2015-2023,2022,76.47,89.87,6.1,95.5,100.0
+Uruguay,Cono Sur,2015-2023,2023,78.14,90.93,6.1,95.54,100.0
+Venezuela,Andina / Caribe,2005-2014,2005,73.08,12.55,15.3,88.64,98.8
+Venezuela,Andina / Caribe,2005-2014,2006,72.97,15.22,14.8,88.69,99.3
+Venezuela,Andina / Caribe,2005-2014,2007,73.35,20.83,14.5,88.73,98.9
+Venezuela,Andina / Caribe,2005-2014,2008,72.58,25.88,14.4,88.76,98.9
+Venezuela,Andina / Caribe,2005-2014,2009,72.78,32.7,14.4,88.79,99.0
+Venezuela,Andina / Caribe,2005-2014,2010,73.09,37.37,14.5,88.8,99.1
+Venezuela,Andina / Caribe,2005-2014,2011,73.09,40.22,14.8,88.81,98.8
+Venezuela,Andina / Caribe,2005-2014,2012,73.09,49.05,15.1,88.84,99.3
+Venezuela,Andina / Caribe,2005-2014,2013,73.08,54.9,15.4,88.88,99.4
+Venezuela,Andina / Caribe,2005-2014,2014,72.84,57.0,15.8,88.92,100.0
+Venezuela,Andina / Caribe,2015-2023,2015,73.0,58.0,16.5,88.95,100.0
+Venezuela,Andina / Caribe,2015-2023,2016,72.0,60.0,21.2,88.99,99.4
+Venezuela,Andina / Caribe,2015-2023,2019,72.77,49.05,21.2,89.1,99.8
+Venezuela,Andina / Caribe,2015-2023,2020,72.37,72.44,21.2,89.14,99.9
+Venezuela,Andina / Caribe,2015-2023,2021,71.54,74.11,21.2,89.18,100.0
+Venezuela,Andina / Caribe,2015-2023,2022,72.57,75.82,21.2,89.21,100.0
+Venezuela,Andina / Caribe,2015-2023,2023,72.51,76.33,21.2,89.25,100.0
